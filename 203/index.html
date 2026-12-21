@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Erdős 203 · El tablero de los primos</title>
+<meta name="description" content="Juega con cuatro primos y descubre cómo se prueba una cota parcial de 6550 primos para el problema de Erdős y Graham.">
+<style>
+:root{--ink:#152e38;--mut:#4d6470;--bg:#f6f6ef;--line:#d5dfdc;--green:#006551;--deep:#102f39;--mint:#80edc5;--mono:Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-rendering:optimizeLegibility}
+header,main,footer{width:min(1130px,92%);margin:auto}header,footer,.row,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid var(--line)}footer{padding:22px 0 32px;color:var(--mut);border-top:1px solid var(--line);font-size:.9rem}
+main{padding:30px 0 40px}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px;font-weight:650}a:hover{color:#123}
+button,input,select{font:inherit;color:inherit;accent-color:var(--green)}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:10px;background:white;font-weight:650;padding:10px 15px}button:hover{border-color:var(--green)}
+:focus-visible{outline:3px solid #ca6a18;outline-offset:4px}button.main,nav button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.brand{display:flex;align-items:center;gap:11px;letter-spacing:-.03em;font-weight:760;font-size:1.2rem}.mark{width:35px;height:35px;border-radius:10px;background:var(--deep);display:grid;place-items:center}
+nav{gap:3px}nav button{font-size:.94rem;padding:9px 14px;background:transparent;border-color:transparent}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(2.5rem,5vw,4.45rem)/1.02 Georgia,serif;letter-spacing:-.05em;margin:12px 0 17px}h2{letter-spacing:-.035em;line-height:1.21;font-size:clamp(1.4rem,3vw,2rem)}h3{font-size:1.07rem;line-height:1.35}
+p+p{margin-top:11px}.intro{font-size:1.07rem;max-width:58ch}.eyebrow{font:700 .76rem/1.45 var(--mono);letter-spacing:.115em;text-transform:uppercase;color:var(--green)}.muted,.notes{color:var(--mut)}.notes{font-size:.93rem}.explore,.proof{display:grid;grid-template-columns:1fr 1.09fr;gap:clamp(24px,4vw,58px);align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:19px;padding:22px;margin-top:22px}.caption{display:block;font-weight:700;font-size:.94rem;margin:0 0 10px}.entry{display:flex;gap:7px;align-items:center}.entry input{min-width:0;width:110px;padding:9px;border-radius:9px;border:1px solid #9fb9b4;font:600 1.2rem var(--mono);text-align:center}
+.entry button{padding:9px 14px}.entry .light{margin-left:auto;color:var(--green);font-size:.9rem}.note{min-height:1.6em;color:var(--mut);font-size:.84rem;margin:7px 0 16px}.error{color:#9d3415}
+.chips{display:flex;gap:7px}.chips button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 5px;font:700 1.12rem var(--mono)}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:white}.chips button[aria-pressed=false]{text-decoration:line-through;color:#5a6d74}.dot{width:12px;height:12px;border-radius:3px;display:inline-block;background:var(--c)}.chips button[aria-pressed=false] .dot{background:#d5dfdc}
+.bar{height:10px;background:#e3ebe8;border-radius:10px;overflow:hidden;margin:14px 0 8px}.bar i{height:100%;background:#05896c;display:block}
+.metric{font-weight:740;font-size:1.9rem;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.kpi{margin-top:18px;align-items:baseline}.pale{margin-top:22px;padding:17px 19px;background:#e0f1e9;border-radius:14px;font-size:.97rem;color:#164c40}.pale b{color:#0b5142}.pale button{padding:0;background:none;border:0;text-decoration:underline;text-underline-offset:3px;margin-top:9px;color:var(--green)}
+.board{border-radius:23px;background:var(--deep);color:white;padding:22px clamp(15px,2vw,28px) 24px;box-shadow:0 10px 30px #12313c0e}.board .eyebrow{color:var(--mint)}.board button{background:#234956;color:#f5fcff;border:1px solid #50717b;font-size:.82rem;padding:7px 11px}.board button:hover{border-color:var(--mint)}.board .notes{color:#bfd0d6}.board .row{gap:8px}
+canvas{display:block;width:100%;aspect-ratio:1;cursor:crosshair;touch-action:manipulation}.chart{margin:14px 0 11px;position:relative}.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:.79rem;color:#d9e6ea}.legend span{display:flex;align-items:center;gap:6px}.read{margin-top:17px;border-top:1px solid #385965;padding-top:14px}.formula{font:normal 1.13rem/1.45 var(--mono);overflow-wrap:anywhere;margin-bottom:5px}.read b{color:var(--mint)}
+.proof .big{font:normal clamp(3.6rem,7vw,5.7rem)/1.12 Georgia,serif;color:var(--mint);margin:4px 0 9px}.steps{counter-reset:seq}.steps article{border-top:1px solid var(--line);padding:19px 0 19px 48px;position:relative}.steps article:before{counter-increment:seq;content:counter(seq);position:absolute;left:0;top:17px;width:32px;height:32px;background:#dceae3;color:#125e4c;display:grid;place-items:center;border-radius:50%;font-weight:bold}.steps p{color:var(--mut);margin-top:8px}
+.control{display:block;width:100%;border:1px solid #b9ccc6;border-radius:9px;background:white;padding:10px;margin-top:9px}
+.formbox{padding:16px 0;border-top:1px solid var(--line);margin-top:15px}details{margin-top:15px;font-size:.96rem}summary{color:var(--green);cursor:pointer;font-weight:650}details p{margin-top:11px}.model{font-size:.8rem;color:var(--mut);margin-top:15px}
+@media(max-width:840px){.explore,.proof{grid-template-columns:1fr;gap:22px}main{max-width:610px;padding-top:23px}.board{padding:21px}.panel{padding:17px}header{padding:15px 0}.board .eyebrow{letter-spacing:.06em}}
+@media(max-width:540px){header{justify-content:center}nav{justify-content:center}.entry .light{padding:10px 8px}.entry input{width:79px}.entry button{padding:9px 13px}.panel{margin-top:16px}.board{padding:16px}nav button{font-size:.88rem}.legend{gap:10px}.proof .big{font-size:4rem}.intro{font-size:1rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22"><path stroke="#80edc5" stroke-width="2.3" d="M8 1 3 21M18 1 13 21M1 8h20M1 14h20"/><rect x="13" y="5" width="6" height="6" fill="#ffc076" rx="1"/></svg></span>Erdős 203</div>
+<nav aria-label="Secciones"><button id="explorer" aria-pressed="true">El tablero</button><button id="argument" aria-pressed="false">La demostración</button></nav>
+</header>
+<main>
+<section id="play">
+<div class="explore">
+<div>
+<div class="eyebrow">Teoría de números · Resultado parcial</div>
+<h1>¿Puedes cubrir<br>el tablero?</h1>
+<p class="intro">Erdős y Graham buscan un número <i>m</i> positivo, sin factores 2 ni 3, que haga compuesto a <b>m · 2<sup>k</sup> · 3<sup>ℓ</sup> + 1</b> para todos los exponentes enteros <i>k</i> y <i>ℓ</i> desde cero.</p>
+<div class="panel">
+<label for="m" class="caption">Elige un valor de m</label>
+<div class="entry"><button id="prev" aria-label="Valor válido anterior">−</button><input type="number" id="m" min="23" max="99999" value="29" aria-describedby="hint"><button id="next" aria-label="Valor válido siguiente">+</button><button class="light" id="best">Ver óptimo</button></div>
+<div id="hint" class="note">Para este juego usa de 23 a 99 999, sin factores 2 ni 3.</div>
+<div class="caption">Activa o desactiva los divisores</div>
+<div class="chips" id="chips"></div>
+<div class="row kpi"><span><span class="metric" id="score"></span> / 1296</span><b id="percent"></b></div>
+<div class="bar"><i id="fill"></i></div>
+<p class="notes" aria-live="polite" id="gap"></p>
+</div>
+<div class="pale"><b>El reto de los cuatro primos.</b> Cada casilla corresponde a un par de exponentes. Intenta dejar menos de 678 huecos. La búsqueda exacta de las 5184 combinaciones posibles explica por qué ese récord se mantiene.<br><button id="goProof">Del juego a los 6550 primos →</button></div>
+</div>
+<div class="board">
+<div class="row"><div class="eyebrow">36 × 36 · Exponentes</div><button id="find">Buscar un hueco ↗</button></div>
+<div class="chart"><canvas id="grid" width="1140" height="1140" tabindex="0" aria-label="Mapa de exponentes. Usa las flechas para seleccionar una casilla. El eje k crece hacia la derecha y ℓ hacia arriba."></canvas></div>
+<div class="legend"><span><i class="dot" style="--c:#385965"></i>Hueco</span><span><i class="dot" style="--c:#fff"></i>Varios divisores</span><span>k → &nbsp; ℓ ↑</span></div>
+<div class="read" aria-live="polite"><div id="eq" class="formula"></div><p id="why" class="notes"></p></div>
+</div>
+</div>
+<details><summary>¿Por qué bastan 36 filas y 36 columnas para este juego?</summary>
+<p>Con los primos 5, 7, 13 y 19, los residuos se repiten cada 4, 6, 12 y 18 pasos respectivamente en ambos ejes. El mínimo común múltiplo es 36. El tablero recoge todas las combinaciones para estos cuatro divisores. Los demás primos tienen sus propios períodos.</p><p>El juego empieza en 23 para asegurar que los divisores sean menores que el número calculado. El enunciado completo permite cualquier m positivo coprimo con 6.</p></details>
+</section>
+<section id="proof" hidden>
+<div class="proof">
+<div>
+<div class="eyebrow">La demostración · Alcance de la cota</div>
+<h1>¿Cuántos primos hacen falta?</h1>
+<div class="board"><span class="eyebrow">Cota inferior para una lista fija</span><div class="big">6 550</div><p>Si una lista finita de primos cubre todos los pares por divisibilidad, debe incluir al menos <b>6550 primos mayores que 3</b>.</p><div class="read"><p class="notes">Al menos <b>4824</b> deben tener un orden fuera de los 64 318 examinados. En particular, su orden tiene que superar 60 000.</p></div></div>
+<div class="panel">
+<label for="orbit" class="caption">Explora los 12 casos del certificado</label>
+<select id="orbit" class="control"></select>
+<div class="row kpi"><span class="muted">Cota de cobertura</span><span class="metric" id="bound"></span></div>
+<div class="bar"><i id="mass"></i></div>
+<p class="notes">Es una cota superior de la probabilidad al usar la distribución de la prueba. No mide el porcentaje de casillas del tablero inicial.</p>
+<div class="row formbox"><span>Primos fuera del censo</span><b id="outside"></b></div>
+<div class="row"><span>Primos en total</span><b id="required"></b></div>
+<p class="model">Datos del archivo <a href="certificate.txt">certificate.txt</a>. La cota general toma el menor de los doce mínimos.</p>
+</div></div>
+<div class="steps">
+<article><h3>Un primo dibuja un patrón</h3><p>Si un primo p divide la expresión para un par de exponentes, volverá a hacerlo al repetir el patrón. Su orden conjunto es el menor entero positivo e para el que tanto 2<sup>e</sup> como 3<sup>e</sup> dejan resto 1 al dividir por p.</p></article>
+<article><h3>Contar los huecos</h3><p>Al trasladar el tablero podemos fijar los patrones de 5 y 7. Solo quedan 12 configuraciones distintas por estudiar para 13 y 19. Elegimos un par entre los huecos y evitamos también los patrones de 11 y 29 con dos coordenadas adicionales.</p></article>
+<article><h3>Elegir un residuo a la vez</h3><p>Agrupamos los demás primos por el mayor factor primo de su orden. Antes de cada elección miramos qué condiciones siguen activas. Damos más probabilidad a los huecos con un límite preciso para que ningún paso distorsione demasiado el siguiente.</p></article>
+<article><h3>Contar las coincidencias</h3><p>Dos restricciones pueden activarse juntas. Un determinante acota esa coincidencia. El programa calcula 362 809 pares y asigna la mitad del coste de cada par a cada primo. Así se puede estudiar cualquier selección de la lista.</p></article>
+<article><h3>Acotar lo que falta</h3><p>Con los 10 409 primos del censo la cobertura ponderada es como máximo 0,814496020654 en el peor caso. Cada primo exterior aporta a lo sumo 1/26 000. Se requieren al menos 4824 exteriores. El reparto de costes eleva el mínimo total a 6550.</p></article>
+<div class="pale"><b>¿Está resuelto el problema 203?</b> Sigue abierto. Aún podría funcionar una lista mayor. También podría existir un número m que necesite divisores distintos sin límite.</div>
+<div class="actions" style="margin-top:20px"><button id="back">← Volver a jugar</button><a id="paper" href="PROOF.md">Leer la prueba completa ↗</a></div>
+</div>
+</div>
+</section>
+</main>
+<footer><span>frank villarreal · Con OpenAI Codex</span><span><a href="https://erdosproblemaday.com/problem/203">Problema 203</a> &nbsp; · &nbsp; <a id="repo" href="README.md">Código y pruebas</a></span></footer>
+<script id="arith">
+const primes=[5,7,13,19],colors=['#80edc5','#ffc076','#bbadff','#72d8ff'];
+const cases=[
+[0,0,714,77547430134055,7532],[0,1,678,77804570110853,7485],[0,2,708,77941391473072,7436],
+[0,3,696,77632817697350,7516],[0,4,708,77941391473072,7436],[0,5,678,77804570110853,7485],
+[1,0,717,81449602065400,6550],[1,1,699,79840483802349,6951],[1,2,717,81449602065400,6550],
+[1,3,687,80375499837886,6823],[1,4,726,80691540055329,6736],[1,5,687,80375499837886,6823]];
+function valid(m){return Number.isInteger(m)&&m>=23&&m<=99999&&m%2!==0&&m%3!==0}
+function num(m,k,l){return BigInt(m)*2n**BigInt(k)*3n**BigInt(l)+1n}
+function field(m,use){
+ const out=[];
+ for(let l=0;l<36;l++)for(let k=0;k<36;k++){
+  const n=num(m,k,l);
+  out.push(primes.filter((p,i)=>use[i]&&n%BigInt(p)===0n));
+ }
+ return out;
+}
+function lower(w){return Number((26000n*(100000000000000n-BigInt(w))+99999999999999n)/100000000000000n)}
+</script>
+<script id="ui">
+const $=id=>document.getElementById(id),canvas=$('grid'),ctx=canvas.getContext('2d');
+let m=29,k=1,l=1,enabled=primes.map(()=>true),tiles;
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
+function paint(){
+ ctx.clearRect(0,0,1140,1140);
+ ctx.font='26px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#c1d4db';
+ for(const t of [0,5,10,15,20,25,30,35]){
+ ctx.fillText(t,61+30*t,1118);ctx.fillText(t,18,1075-30*t)}
+ tiles.forEach((a,i)=>{
+ const x=i%36,y=Math.floor(i/36);
+ ctx.fillStyle=a.length===0?'#385965':a.length>1?'#ffffff':colors[primes.indexOf(a[0])];
+ ctx.fillRect(48+x*30,1062-y*30,25,25);
+ });
+ const x=46+k*30,y=1060-l*30;
+ ctx.strokeStyle='#071b27';ctx.lineWidth=9;ctx.strokeRect(x,y,29,29);
+ ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.strokeRect(x,y,29,29);
+ const a=tiles[k+36*l],n=num(m,k,l);
+ $('eq').innerHTML=m+' · 2<sup>'+k+'</sup> · 3<sup>'+l+'</sup> + 1 = '+fmt(n);
+ $('why').textContent=a.length?'Divisible por '+a.join(' y ')+'. Por ejemplo, '+a[0]+' × '+fmt(n/BigInt(a[0]))+' = '+fmt(n)+'.':'Ningún primo activo divide este número. Aún podría tener otros divisores.';
+}
+function render(){
+ tiles=field(m,enabled);
+ primes.forEach((p,i)=>$('b'+i).setAttribute('aria-pressed',String(enabled[i])));
+ let n=tiles.filter(t=>t.length).length;
+ $('score').textContent=n;$('fill').style.width=n/12.96+'%';$('percent').textContent=(n/12.96).toFixed(1).replace('.',',')+' %';
+ $('gap').textContent='Quedan '+fmt(1296-n)+' casillas sin cubrir.'+(n===618?' Alcanzaste el máximo de estos cuatro primos.':'');
+ $('prev').disabled=m===23;$('next').disabled=m===99997;paint();
+}
+function setM(val){
+ const ok=valid(val);$('hint').classList.toggle('error',!ok);
+ $('hint').textContent=ok?'Para este juego usa de 23 a 99 999, sin factores 2 ni 3.':'Valor inválido. Se conserva el tablero de m = '+m+'.';
+ $('m').setAttribute('aria-invalid',String(!ok));
+ if(ok){m=val;$('m').value=m;render()}
+}
+primes.forEach((p,i)=>{
+ const b=document.createElement('button');b.id='b'+i;
+ b.innerHTML='<span class="dot" style="--c:'+colors[i]+'"></span>'+p;
+ b.setAttribute('aria-label','Primo '+p);b.onclick=()=>{enabled[i]=!enabled[i];render()};
+ $('chips').append(b)
+});
+$('m').addEventListener('input',()=>setM(Number($('m').value)));
+function step(d){let x=m+d;while(x>=23&&x<=99999&&!valid(x))x+=d;if(valid(x))setM(x)}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('best').onclick=()=>{enabled.fill(true);setM(53)};
+canvas.addEventListener('click',e=>{
+ const r=canvas.getBoundingClientRect(),f=t=>Math.max(0,Math.min(35,Math.floor(t/30)));
+ k=f((e.clientX-r.left)*1140/r.width-46);l=35-f((e.clientY-r.top)*1140/r.height-10);paint()
+});
+canvas.addEventListener('keydown',e=>{
+ if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();k=(k+36+(e.key==='ArrowRight')-(e.key==='ArrowLeft'))%36;
+ l=(l+36+(e.key==='ArrowUp')-(e.key==='ArrowDown'))%36;paint()
+});
+$('find').onclick=()=>{const j=36*l+k;for(let a=1;a<=1296;a++){const i=(j+a)%1296;if(!tiles[i].length){k=i%36;l=Math.floor(i/36);break}}paint()};
+function panel(proof){
+ $('play').hidden=proof;$('proof').hidden=!proof;
+ $('explorer').setAttribute('aria-pressed',String(!proof));$('argument').setAttribute('aria-pressed',String(proof));
+ window.scrollTo(0,0)
+}
+$('goProof').onclick=$('argument').onclick=()=>panel(true);$('back').onclick=$('explorer').onclick=()=>panel(false);
+cases.forEach(([a,b,n],i)=>$('orbit').add(new Option('Caso ('+a+', '+b+') · '+n+' huecos iniciales',String(i))));
+function showCase(){
+ const row=cases[Number($('orbit').value)],w=row[3];
+ $('bound').textContent=(w/1e12).toFixed(3).replace('.',',')+' %';$('mass').style.width=w/1e12+'%';
+ $('outside').textContent='≥ '+fmt(lower(w));$('required').textContent='≥ '+fmt(row[4])
+}
+if(location.hostname==='franhzjo.github.io'){
+ const url='https://github.com/franhzjo/'+location.pathname.split('/')[1]+'/tree/main/'+location.pathname.split('/').slice(2,-1).join('/');
+ $('repo').href=url;$('paper').href=url.replace('/tree/','/blob/')+'/PROOF.md';
+}
+$('orbit').value='6';$('orbit').onchange=showCase;showCase();render();
+</script>
+</body>
+</html>

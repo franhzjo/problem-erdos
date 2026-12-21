@@ -1,0 +1,9 @@
+Direct search: 5184 tuples, holes {678: 864, 687: 864, 696: 432, 699: 432, 708: 864, 714: 432, 717: 864, 726: 432}
+Four-prime optimum example m = 53
+Complete through gcd checks: 500 orders, max 500
+Rejected: ('missing factor at', 106, 107)
+Rejected: ('smaller order', 22, 23, 2)
+Rejected: ('composite', 25)
+Rejected: ('bad row', 4, 5)
+Fractional pair tests: 4096
+All controls passed.

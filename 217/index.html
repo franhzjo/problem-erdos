@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Erdős 217 · El orden de los puntos</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ed;color:#192f41;font:16px/1.55 system-ui;margin:0}main{width:min(1100px,92%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,footer{padding:20px 0;border-bottom:1px solid #ced7d5}footer{font-size:.86rem;border-top:1px solid #ced7d5;margin-top:36px}h1{font:normal clamp(2.3rem,5vw,4rem)/1.05 Georgia;letter-spacing:-.04em;margin:30px 0 12px}h2{font:normal 2rem Georgia;margin:0}p{margin:10px 0 18px}a{color:#006452;font-weight:650}button,select,input{font:inherit;color:inherit;border:1px solid #b5c9c7;padding:10px 13px;background:white;border-radius:9px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#d1f4e7;border-color:#09735f}button:focus-visible{outline:3px solid #e89c30}.primary{background:#006554;color:white;border:0}.primary:hover{background:#0d493f}.split{display:grid;grid-template-columns:1.07fr 1fr;gap:24px;margin:26px 0}.plot,.panel,article{padding:clamp(16px,3vw,28px);border-radius:21px}.plot{background:#142e40;color:white}.panel,article{background:white;border:1px solid #d9e1db}.tag{font:700 .79rem monospace;text-transform:uppercase;letter-spacing:.1em;color:#00725c}.plot .tag{color:#86f2d1}svg{width:100%;display:block}svg text{font:700 14px system-ui;fill:#173349}#order{display:flex;gap:7px;margin-bottom:16px}#order button{font-weight:bold;flex:1;padding:12px 4px}.num{color:#006553;font:normal 3.8rem Georgia}.metric{border-top:1px solid #d9e1db;padding-top:14px;margin-top:18px}.small{font-size:.91rem;color:#526573}.example{border-radius:11px;background:#edf5f1;padding:14px;margin-top:17px}.legend{font-size:.86rem;display:flex;flex-wrap:wrap;gap:11px}.legend span{border-bottom:3px solid;padding-bottom:3px}article{margin:18px 0}input{width:118px;cursor:text}summary{font-weight:bold;cursor:pointer}.note{padding:14px 18px;background:#f9ead1;border-radius:10px}li{margin:9px 0}@media(max-width:760px){.split{grid-template-columns:1fr}header{font-size:.9rem}.plot{padding:15px}.row button{font-size:.9rem}footer{margin-top:20px}}
+</style></head><body><main>
+<header><b>◩ &nbsp; Erdős 217</b><a href="#proof">Ver la demostración ↓</a></header>
+<h1>¿En qué orden van los puntos?</h1>
+<p style="max-width:800px">En cada figura, una distancia aparece una vez, otra dos y así hasta llegar a <i>n</i> − 1. Ninguna recta contiene tres puntos ni una circunferencia contiene cuatro. ¿Para qué tamaños se puede lograr?</p>
+<div class="split"><section class="plot"><div class="row"><span class="tag">Mapa de distancias</span><select style="color:#153346" id="size" aria-label="Número de puntos"><option>4</option><option>5</option><option selected>6</option></select></div>
+<svg id="map" viewBox="0 0 420 340" role="img" aria-label="Figura de puntos con segmentos por distancia"></svg><div id="legend" class="legend"></div><p style="font-size:.86rem;margin-bottom:0">Cada color muestra una distancia al cuadrado y cuántos pares la tienen. Los números junto a las letras indican su posición en tu lista.</p></section>
+<section class="panel"><div class="tag">Reto interactivo</div><h2>Reduce los conflictos</h2><p>Desde cada letra de la lista, las distancias deben crecer al avanzar hacia la derecha y también al avanzar hacia la izquierda. Toca dos letras para intercambiarlas.</p>
+<div id="order"></div><div class="row"><button id="shuffle">Mezclar</button><button id="optimal" class="primary">Ver mejor orden</button></div>
+<div class="row metric"><div><b>Pares que debes ignorar</b><div class="small">Mínimo para tu orden actual</div></div><span class="num" id="count" aria-live="polite"></span></div>
+<button id="hide" aria-pressed="false">Ocultar esos pares</button><div id="ex" class="example" aria-live="polite"></div></section></div>
+<article id="proof"><div class="tag">Resultado parcial · Prueba independiente del programa</div><h2>Siempre quedan conflictos</h2>
+<p>Si hay como máximo <i>n</i> − 1 distancias distintas, en cualquier orden hacen falta al menos <b>R ≥ ((n − 13) / 41)²</b> eliminaciones cuando n supera 13. Desde cinco puntos siempre se necesita al menos una.</p>
+<div class="row"><label for="n">Tamaño hipotético &nbsp; <input type="number" id="n" min="5" max="1000000" value="100"></label><b id="bound" aria-live="polite"></b></div>
+<p class="small">La cota general puede ser menor que el mínimo exacto de una figura concreta. El cálculo anterior no supone que exista una figura de ese tamaño.</p>
+<details open><summary>Cómo se demuestra</summary><ol>
+<li><b>Compara dos listas desplazadas.</b> Compara cada distancia entre dos puntos con la que hay entre sus sucesores. Si coinciden muchas, los puntos empiezan a comportarse como si un mismo movimiento rígido los llevara a sus sucesores.</li>
+<li><b>Usa la geometría.</b> Cuatro pasos consecutivos del mismo movimiento darían puntos repetidos, tres en línea o cuatro en una circunferencia. Al contar las comparaciones, esto obliga a que muchas fallen.</li>
+<li><b>Cuenta lo que arregla cada eliminación.</b> Se numeran las distancias de menor a mayor. Sin huecos, al avanzar un lugar el rango tiene que subir al menos uno. Al saltar huecos se pierde como máximo una unidad de esa ventaja por cada entrada omitida.</li>
+<li><b>Combina las cuentas.</b> Si se eliminaran muy pocos pares, habría menos comparaciones fallidas de las que exige la geometría. Se obtiene n ≤ 41√R + 13.</li></ol></details>
+<p class="note"><b>¿Qué falta?</b> Una configuración podría tener muchos conflictos en todos sus órdenes. La prueba no decide si existen ejemplos de diez o más puntos.</p>
+<div class="row"><a href="https://github.com/franhzjo/problem-erdos/blob/main/217/PROOF.md">Prueba completa ↗</a><a href="https://github.com/franhzjo/problem-erdos/tree/main/217">Datos y código ↗</a></div></article>
+<footer><span>Frank Luis Villarreal Villon · Con OpenAI Codex</span><a href="https://erdosproblemaday.com/problem/217">Enunciado original ↗</a></footer>
+</main>
+<script id="math">
+const P={4:[[0,0],[0,1],[1,1],[1,2]],5:[[0,0],[0,2],[1,1],[1,3],[5,1]],6:[[0,0],[0,2],[1,1],[1,2],[2,1],[2,3]]};
+const best={4:[0,1,2,3],5:[3,1,2,0,4],6:[0,1,3,2,4,5]};
+const key=(a,b)=>Math.min(a,b)*10+Math.max(a,b);
+function ds(n,a,b){let [x,y]=P[n][a],[u,v]=P[n][b];return (x-u)**2+(n===5?3:1)*(y-v)**2}
+function solve(A){
+ const n=A.length,F=[];
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){
+ const a=A[i],b=A[j],c=A[k];
+ for(const [u,v] of [[a,b],[b,c]])if(ds(n,a,c)<=ds(n,u,v))F.push([key(a,c),key(u,v),a,b,c]);}
+ function rec(T){if(!T.length)return [];
+ const run=x=>[x,...rec(T.filter(t=>t[0]!==x&&t[1]!==x))];
+ const a=run(T[0][0]),b=run(T[0][1]);return a.length<=b.length?a:b}
+ return [rec(F),F[0]];
+}
+</script>
+<script>
+const $=x=>document.getElementById(x),colors=['#8bf6cd','#ffb570','#a3b4ff','#ff8eac','#e8ef84'],letter=i=>'ABCDEF'[i];
+let n=6,A=[],chosen=-1,hide=false;
+function draw(){
+ const [del,conf]=solve(A),pts=P[n],w=n===5?Math.sqrt(3):1;
+ const dx=Math.max(...pts.map(t=>t[0])),dy=Math.max(...pts.map(t=>t[1]))*w,s=Math.min(348/dx,270/dy);
+ const XY=pts.map(([x,y])=>[210+(x-dx/2)*s,170-(y*w-dy/2)*s]);
+ const lines=[],freq={};
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=ds(n,i,j);freq[d]=(freq[d]||0)+1;lines.push([i,j,d])}
+ const D=Object.keys(freq).map(Number);
+ $('map').innerHTML=lines.map(([a,b,d])=>{const [x,y]=XY[a],[u,v]=XY[b];return hide&&del.includes(key(a,b))?'':'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+colors[D.indexOf(d)]+'" stroke-width="2.7"/>'}).join('')+XY.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><circle r="19" fill="'+(chosen===A.indexOf(i)?'#ffbf73':'#fff')+'"/><text y="5" text-anchor="middle">'+letter(i)+(A.indexOf(i)+1)+'</text></g>').join('');
+ $('legend').innerHTML=D.map((d,i)=>'<span style="border-color:'+colors[i]+'">d² '+d+' · '+freq[d]+'×</span>').join('');
+ $('order').replaceChildren();A.forEach((v,i)=>{const b=document.createElement('button');b.textContent=letter(v);b.setAttribute('aria-pressed',chosen===i);b.onclick=()=>{if(chosen<0)chosen=i;else{[A[chosen],A[i]]=[A[i],A[chosen]];chosen=-1;hide=false}draw()};$('order').append(b)});
+ $('count').textContent=del.length;$('hide').textContent=hide?'Mostrar todos los pares':'Ocultar esos pares';$('hide').disabled=!del.length;$('hide').setAttribute('aria-pressed',hide);
+ const edge=t=>letter(Math.floor(t/10))+letter(t%10);
+ if(!conf)$('ex').textContent='El orden ya funciona sin eliminar pares.';
+ else {const [outer,inner,a,b,c]=conf;$('ex').textContent=hide?'Pares omitidos en una solución mínima para este orden: '+del.map(edge).join(', ')+'. Los colores de la leyenda cuentan la figura original.':'En '+[a,b,c].map(letter).join(' → ')+', la distancia exterior '+edge(outer)+' debería superar a '+edge(inner)+'. Sus cuadrados son '+ds(n,a,c)+' y '+ds(n,Math.floor(inner/10),inner%10)+'.'}
+}
+function set(B){A=B.slice();chosen=-1;hide=false;draw()}
+$('size').onchange=()=>{n=+$('size').value;set(P[n].map((_,i)=>i))};
+$('optimal').onclick=()=>set(best[n]);$('hide').onclick=()=>{hide=!hide;draw()};
+$('shuffle').onclick=()=>{for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[A[i],A[j]]=[A[j],A[i]]}set(A)};
+$('n').oninput=()=>{const x=+$('n').value;$('bound').textContent=Number.isInteger(x)&&x>=5&&x<=1000000?'Al menos '+Math.max(1,Math.ceil(Math.max(0,x-13)**2/1681)).toLocaleString('es-PE')+' pares (cota general)':'Usa un entero de 5 a 1 000 000.'};
+$('n').oninput();$('size').onchange();
+</script></body></html>

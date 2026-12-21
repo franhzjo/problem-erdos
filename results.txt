@@ -1,0 +1,12 @@
+PASS  exact Mahler identity, normalization and coefficient elimination
+PASS  two parameter counts agree for 1 <= m <= 2000
+PASS  inclusion in full enumeration for 1 <= m <= 400
+DATA  1 <= n <= 2000000, max r3(n) = 36, first at n = 1296378
+DATA  extremal progression, complete counts for each listed level
+v,m,n,ordered_family,r3,other
+1,9,729,6,6,0
+2,144,2985984,12,24,12
+3,729,387420489,24,30,6
+4,2304,12230590464,30,96,66
+5,5625,177978515625,42,84,42
+Finite checks only. No numerical test here establishes the asymptotics.

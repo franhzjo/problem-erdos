@@ -1,0 +1,5 @@
+Monic quintic squares over F7: 16807
+A: checked 2058, squares 0, highest mismatch (degrees 4..0): [1806, 216, 30, 0, 6]
+B: checked 588, squares 0, highest mismatch (degrees 4..0): [500, 78, 9, 1, 0]
+PASS  both-unit quartics, all six nonzero ratios
+These finite tests supply the indicated residue cases only.

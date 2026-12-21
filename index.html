@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Erdős 322 · Tres cubos, una suma</title>
+<meta name="description" content="Explora sumas de tres cubos positivos, crea ternas con la identidad de Mahler y recorre el resultado parcial sobre el problema 322.">
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px;scroll-behavior:smooth;--bg:#f6f7f8;--ink:#122740;--mut:#506277;--teal:#006c63;--line:#dce3e8;--mist:#e3f4f0;--dark:#10233b;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--title:Georgia,'Times New Roman',serif}body{margin:0;background:var(--bg);color:var(--ink);font:1.04rem/1.6 'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,sans-serif;text-rendering:optimizeLegibility}
+button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button,a{touch-action:manipulation}button{border:0;background:none;padding:0;line-height:1.35}button:disabled{opacity:.5;cursor:default}a{color:var(--teal);text-underline-offset:.22em}button:not(:disabled),a{transition:background .16s,color .16s,border-color .16s}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #d48400;outline-offset:3px}
+:focus:not(:focus-visible){outline:0}[hidden]{display:none!important}svg{display:block;max-width:100%}p,h1,h2,h3{margin:0}p+p{margin-top:.75rem}h1,h2,h3{line-height:1.16;letter-spacing:-.025em}h1{font:normal clamp(2.55rem,4.4vw,4rem)/1.05 var(--title);letter-spacing:-.048em}h2{font-size:1.4rem}h3{font-size:1.12rem}
+main,header>div,footer{width:min(1200px,calc(100% - 7vw));margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}header>div,.flex,footer,nav,.mark,.pair,.smallbtn,.primary,.secondary,.chip,.turn,.subnav{display:flex;align-items:center}.flex,footer{justify-content:space-between;gap:14px}.pair{gap:9px;flex-wrap:wrap}header>div{justify-content:space-between;min-height:74px;gap:20px}.mark{gap:10px;font-size:1.3rem;letter-spacing:-.05em;font-weight:750;white-space:nowrap}.mark b{font-weight:600;color:var(--teal)}nav{gap:clamp(1.25rem,3.3vw,3.25rem);align-self:stretch}nav button{color:#47596b;font-size:.98rem;font-weight:560;position:relative}nav button[aria-current=page],nav button:hover{color:var(--teal)}nav button[aria-current=page]:after{content:'';position:absolute;left:0;right:0;height:3px;bottom:0;background:var(--teal);border-radius:4px 4px 0 0}.icon{width:20px;height:20px;flex:none;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.smallbtn,.primary,.secondary,.chip,.turn{justify-content:center;gap:8px;font-weight:620;border-radius:9px;text-decoration:none;font-size:.95rem}.smallbtn,.secondary,.chip,.turn{border:1px solid #cdd8df;background:#fff}.smallbtn{padding:9px 14px}.smallbtn:hover,.secondary:hover,.turn:hover:not(:disabled),.chip:hover{background:#f0f6f6;border-color:#98b5b3}.primary,.secondary{min-height:46px;padding:11px 19px}.primary{background:#006e64;color:white}.primary:hover{background:#00534b}.chip{padding:6px 11px;font-size:.9rem;font-weight:530;font-variant-numeric:tabular-nums}.chip[aria-pressed=true],.turn.on{background:var(--mist);color:#005e55;border-color:#73aea5;box-shadow:0 0 0 1px #73aea5 inset}.turn{font-size:.96rem;min-height:40px;padding:6px;border-radius:8px;font-family:var(--mono);font-weight:500}
+main{padding-bottom:3.2rem;min-height:calc(100vh - 152px)}.head{padding:2.4rem 0 1.75rem;display:flex;justify-content:space-between;align-items:center;gap:18px}.head p{margin-top:.6rem;color:var(--mut);max-width:790px;font-size:1.08rem;line-height:1.5}.kicker,.label{font-size:.79rem;letter-spacing:.095em;text-transform:uppercase;font-weight:700}.kicker{color:var(--teal);margin-bottom:.45rem}.label{color:var(--mut)}.grid{display:grid;grid-template-columns:minmax(0,1.64fr) minmax(340px,1fr);gap:22px;align-items:start}.panel,.stage{border-radius:20px;min-width:0;overflow:hidden;background:#fff;border:1px solid var(--line)}.panel{padding:clamp(1.1rem,2.2vw,1.9rem)}.panel p{color:#394f63}.panel h2+p,.panel h3+p{margin-top:.7rem}.stack{display:grid;gap:18px;min-width:0}.stage{background:#0f2138;color:#fff;border-color:#0f2138;box-shadow:0 8px 22px #0f27410a}.stageTop{padding:20px 24px 0}.stageTop .label{color:#b7c9d9;letter-spacing:.1em}.light{color:#d8e7f6;background:#21374f;border:1px solid #405369;font-size:.88rem;font-weight:550;min-height:37px}.light:hover,.light[aria-pressed=true]{background:#314b67;color:white}.light[aria-pressed=true]{border-color:#76e4d0}.formula{font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.036em;font-weight:640;display:flex;align-items:baseline;justify-content:center;gap:.31em;white-space:nowrap;font-size:clamp(1.9rem,3.5vw,3.18rem);padding:.38em .24em 0;line-height:1.22}.formula.largo{font-size:clamp(1.23rem,2.5vw,2.2rem)}.formula.extra{font-size:clamp(1rem,1.95vw,1.67rem)}.formula i{color:#acbcd0;font-weight:350;font-style:normal;font-size:.8em}.cx{color:#77bfff}.cy{color:#ffc280}.cz{color:#68e2c6}.vols{font:1rem/1.45 var(--mono);color:#c3d4e6;letter-spacing:0;padding-top:7px;text-align:center}
+.scene{width:100%;overflow:hidden;margin-top:-5px}.scene svg{width:100%;height:auto}.under{border-top:1px solid #34485f;background:#172b44;padding:16px 23px;font-size:1rem;min-height:78px}.under small{color:#b9ccdf;font-size:.88rem;line-height:1.45}.under strong{display:block} .arrows{display:flex;gap:8px;flex:none}.arrows button{display:grid;place-items:center;border:1px solid #4b637b;color:#f5f9fc;background:#273e58;border-radius:9px;width:40px;height:40px}.arrows button:not(:disabled):hover{background:#36627a}
+.note{padding:18px 21px;border:1px solid #cfe3df;background:#ebf6f3;color:#22554f;display:flex;gap:14px;border-radius:15px;font-size:1rem;line-height:1.55}.note .icon{margin-top:3px}.note strong{color:#075e55}.note p{color:#254e4a}.note.amber{background:#fff3e2;border-color:#f2d7b4}.note.amber p,.note.amber strong,.note.amber{color:#774512}
+.entry label,.caption{display:block;margin-bottom:.55rem;font-size:1rem;font-weight:650}.entry form{display:flex;gap:9px}.entry input,select{border:1px solid #bac8d1;background:white;border-radius:9px;min-width:0;padding:9px 11px;width:100%;font-variant-numeric:tabular-nums}input[type=text]{font:600 1.18rem/1.3 var(--mono)}.presets{gap:7px;margin-top:12px}.why{font-size:.92rem;color:var(--mut);line-height:1.5}.bad{color:#9b392f;font-size:.91rem;margin-top:6px}.rule{border:0;border-top:1px solid var(--line);margin:1.35rem 0}.score{display:flex;gap:1rem;align-items:center;line-height:1.4}.score b{font:normal 3.65rem/1 var(--title);letter-spacing:-.035em;color:var(--teal)}.score strong{display:block;font-size:1.1rem}#ordenList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:.85rem}.compact{font-size:.82rem}.caption select{width:100%}#selectG{margin:5px 0 13px}.info{width:100%;margin-top:12px;font-size:.98rem;color:var(--teal);font-weight:650;text-align:left;text-decoration:underline;text-underline-offset:4px}.tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:650;color:#095c55;letter-spacing:.01em;background:var(--mist);padding:6px 11px;line-height:1.4;border-radius:6px}.orange{background:#fff0db;color:#754207}.blank{padding:5rem 2rem;text-align:center;min-height:330px;display:grid;justify-items:center;align-content:center;gap:1rem}.blank strong{font-size:1.65rem}.blank p{max-width:440px;color:#d1deec}.blank svg{width:66px;height:66px;stroke-width:1.15;color:#96dccc}
+.tease{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--line);padding:1.55rem 0 0;margin-top:1.7rem}.tease h2{margin-bottom:.3rem;font:normal 1.6rem/1.2 var(--title)}.tease p{color:var(--mut);font-size:.98rem}.tease .primary{flex:none}
+footer{border-top:1px solid #d5dfe4;padding:20px 0 28px;font-size:.9rem;color:var(--mut);flex-wrap:wrap}footer button{font-weight:600;color:var(--teal)}.col2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.eq{font:1.38rem/1.75 var(--title);color:#0c514b;font-variant-numeric:lining-nums;text-align:center;padding:16px 13px;border-radius:12px;background:#edf6f5;margin:1.15rem 0;overflow-wrap:anywhere}.eq sup,.eq sub{font-size:.68em;line-height:0}.eq span{display:inline-block}.mini{font-size:1.02rem}.data{margin:.9rem 0;display:grid;gap:.65rem}.data div{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0 10px}.data code{font-size:1.05rem;font-family:var(--mono);text-align:right}.control{padding:16px 0 12px}.control b{color:var(--teal);font-size:1.35rem}.control input{width:100%;accent-color:#007669;margin:12px 0}.tiles{display:flex;flex-wrap:wrap;gap:7px;margin:.6rem 0 1.1rem}.tiles .chip{min-width:40px;min-height:38px}.scroll{overflow:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.97rem;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{border-bottom:1px solid var(--line);padding:.65rem .7rem}th:first-child,td:first-child{text-align:left}th{font-size:.88rem;background:#eef3f5;font-weight:630;color:#344a60}tr.sel{background:var(--mist)}td button{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:.22em}
+.proofgrid{display:grid;grid-template-columns:290px minmax(0,1fr);align-items:start;gap:23px}.steps{display:grid;gap:6px}.steps button{display:flex;align-items:center;gap:12px;padding:14px;border-radius:10px;text-align:left;font-size:1rem;font-weight:600;color:#526478}.steps button span{font:1rem var(--mono);display:grid;place-items:center;flex:none;border-radius:50%;border:1px solid #c5d3dd;width:32px;height:32px;background:#fff}.steps button:hover{background:#e7ecef}.steps button[aria-current=step]{color:#045b54;background:#dceeea}.steps button[aria-current=step] span{background:var(--teal);color:white;border-color:var(--teal)}.lesson{padding:clamp(1.3rem,3.2vw,2.8rem)}.lesson h2,.serif{font:normal clamp(1.7rem,3vw,2.45rem)/1.15 var(--title);letter-spacing:-.03em}.lesson h2{margin:1rem 0}.lesson h3{margin:1.25rem 0 .6rem}.lesson p{font-size:1.08rem;line-height:1.7}.lesson .note{margin-top:1.2rem}.lesson .note p{font-size:1rem}.lesson li{margin-bottom:.8rem}.lesson ol{padding-left:1.35rem}.subnav{justify-content:space-between;gap:10px;margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.4rem}
+details{border-top:1px solid var(--line);padding:.95rem 0 .15rem;margin-top:1.1rem}summary{font-weight:650;color:var(--teal)}details[open] summary{margin-bottom:.9rem}.controls{display:flex;align-items:center;gap:.65rem;margin:1.2rem 0;flex-wrap:wrap}.controls label{font-weight:600}.controls select{width:auto;max-width:100%}.ret{font-size:1.1rem;margin-top:1rem}.navStep{display:grid;gap:8px;margin:.8rem 0}.checkrow{display:flex;gap:.65rem;align-items:center;font-weight:650;margin:1.2rem 0;cursor:pointer}.checkrow input{width:21px;height:21px;accent-color:var(--teal);flex:none}.checkresult{background:#f4f7f8;padding:1rem;margin-top:1.1rem;border-radius:10px;font-variant-numeric:tabular-nums}.checkresult:empty{display:none}.chart{display:block;width:100%;margin:.9rem auto .1rem}.prosa{max-width:850px}dialog{color:var(--ink);width:min(650px,94vw);border-radius:18px;border:1px solid #cbd8e0;background:white;padding:clamp(1.25rem,4vw,2.2rem);max-height:88vh;box-shadow:0 25px 70px #04152d36}dialog::backdrop{background:#081d35a0;backdrop-filter:blur(4px)}dialog ol{padding-left:1.25rem}dialog li{margin-bottom:.65rem}dialog h3{margin:1.25rem 0 .6rem}dialog .smallbtn{padding:8px}dialog p{font-size:1rem}dialog .controls{margin:1rem 0}.chartrow{display:flex;gap:6px;flex-wrap:wrap}.chartrow button{padding:.4rem .6rem}.chip code{font:inherit}
+@media(max-width:1020px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(315px,1fr);gap:15px}.head{padding:1.8rem 0 1.4rem}.stageTop{padding:16px 16px 0}.under{padding:12px 16px}.stageTop .label{font-size:.75rem}.vols{font-size:.88rem}.turn{font-size:.88rem}.proofgrid{grid-template-columns:235px minmax(0,1fr);gap:12px}.steps button{padding:10px}.sideHide{display:none}.panel{padding:1.2rem}.note{padding:15px}.entry .primary{padding:10px 14px}}
+@media(max-width:810px){main,header>div,footer{width:calc(100% - 32px)}header>div{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding-top:12px}header nav{grid-column:1/-1;grid-row:2;gap:15px;justify-content:space-between;min-height:50px;overflow-x:auto}nav button{white-space:nowrap;font-size:.95rem}.head{align-items:start;flex-direction:column;gap:12px}.head p{font-size:1rem}.grid,.col2,.proofgrid{grid-template-columns:minmax(0,1fr)}.stack{gap:12px}.sideHide{display:flex}.entry .primary{padding:11px 18px}.formula{font-size:clamp(1.85rem,7vw,3rem)}.formula.largo{font-size:clamp(1.18rem,5vw,2.12rem)}.formula.extra{font-size:clamp(.9rem,4.3vw,1.75rem)}.vols{font-size:.94rem}.steps{grid-template-columns:repeat(3,1fr);gap:6px}.steps button{font-size:.88rem}.steps button span{display:none}.tease{align-items:start;flex-direction:column}.lesson{padding:1.35rem}.lesson p{font-size:1rem}.turn{font-size:.98rem}.tease h2{font-size:1.47rem}footer{gap:6px}.grid.explore{display:flex;flex-direction:column;align-items:stretch}.explore .stack{display:contents}.explore .entry{order:0}.explore .stage{order:1}.explore .choices{order:2}.explore .note{order:3}.entry .presets{margin-top:9px}.entry{padding:.95rem 1.1rem}.entry label{margin-bottom:6px}.chip{font-size:.88rem}.head{padding:1.3rem 0}.head>.tag{display:none}.entry form input{font-size:1.1rem}.sideHide{display:none}}
+@media(max-width:520px){header nav{gap:12px;min-height:48px}nav button{font-size:.89rem}.smallbtn{font-size:.87rem;padding:8px 10px}.mark{font-size:1.17rem}.mark svg{width:31px}.head h1{font-size:2.45rem}.head p{margin-top:.45rem;font-size:.96rem}.vols{font-size:clamp(.72rem,3.6vw,.96rem);overflow-wrap:anywhere;padding:6px 10px 0}.stageTop .label{font-size:.72rem}.arrows button{width:36px;height:36px}.under strong{font-size:.93rem}.under small{font-size:.84rem}.entry form{gap:6px}.entry .primary{font-size:.92rem;padding:10px 12px}.stageTop{padding:12px 13px 0}.under{min-height:65px;gap:7px}.formula{font-size:7vw}.formula.extra{font-size:3.9vw}.label{font-size:.75rem}.steps{grid-template-columns:repeat(2,1fr)}.turn{font-size:.92rem}.turn.compact{font-size:.81rem}#ordenList.wide{grid-template-columns:repeat(2,minmax(0,1fr))}.eq{font-size:1.18rem}.subnav .primary,.subnav .secondary{padding:10px 14px;font-size:.88rem}.note{font-size:.94rem}.tease h2{font-size:1.45rem}.entry .chip{padding:5px 8px}.lesson h2{font-size:1.7rem}.kicker{font-size:.73rem}.panel,.stage{border-radius:15px}.why{font-size:.9rem}.presets{gap:6px}.controls{gap:.45rem}.navStep{font-size:.95rem}.tiles{gap:6px}.smallbtn .icon{width:18px}.label{letter-spacing:.065em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9h-6zm1 4h4M9 9a3 3 0 0 1 3-3"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5M12 22V12"/></symbol>
+</defs></svg>
+<header><div>
+<button class="mark" data-go="explorar" aria-label="Erdős 322, volver al explorador">
+<svg width="39" height="42" viewBox="0 0 40 44" aria-hidden="true"><path fill="#102a42" d="M20 0 39 10v23L20 44 1 33V10Z"/><path d="M20 3 36 11 20 20 4 11Z" fill="#80e0cd"/><path d="M4 14 18.5 22v18L4 31Z" fill="#269b8d"/><path d="M21.5 22 36 14v17l-14.5 9Z" fill="#194a63"/><path fill="#fff" d="m29 21 4-2v5l-4 2Z"/></svg>
+<span>Erdős <b>322</b></span></button>
+<nav aria-label="Secciones"><button data-go="explorar" aria-current="page">Explorar</button><button data-go="construir">Construir</button><button data-go="prueba">Demostración</button><button data-go="verificar">Verificar</button></nav>
+<button class="smallbtn" data-open="fuentes"><svg class="icon"><use href="#book"/></svg>Fuentes</button>
+</div></header>
+<main>
+<noscript>Activa JavaScript para calcular las ternas y recorrer la demostración.</noscript>
+<section id="explorar" class="view" aria-labelledby="t1">
+<div class="head"><div><h1 id="t1">Tres cubos, una suma</h1><p>¿De cuántas maneras puedes sumar tres cubos de enteros positivos y obtener el mismo número?</p></div><button class="secondary sideHide" data-go="prueba"><svg class="icon"><use href="#book"/></svg>Ver la demostración</button></div>
+<div class="grid explore"><div class="stack">
+<article class="stage" aria-label="Visualización de la terna"><div class="stageTop flex">
+<span class="label" id="tripleCaption">Terna ordenada</span><button id="layersBtn" class="smallbtn light" aria-pressed="false"><svg class="icon"><use href="#layers"/></svg><span>Separar capas</span></button></div>
+<div id="visual" aria-live="polite"></div>
+<div class="under flex" id="orderBar"><div><strong id="ordTitle"></strong><small id="ordDesc"></small></div>
+<div class="arrows"><button id="backOrd" aria-label="Orden anterior"><svg class="icon"><use href="#prev"/></svg></button><button id="nextOrd" aria-label="Siguiente orden"><svg class="icon"><use href="#next"/></svg></button></div></div>
+</article>
+<div class="note"><svg class="icon"><use href="#bulb"/></svg><div id="context"></div></div>
+</div>
+<div class="stack">
+<article class="panel entry"><label for="number">Número objetivo <i>n</i></label>
+<form id="buscar" novalidate><input type="text" inputmode="numeric" maxlength="19" value="729" id="number" autocomplete="off" aria-describedby="problemMsg" placeholder="Ej. 729"><button class="primary" id="goCalc" type="submit">Calcular</button></form>
+<div id="problemMsg" class="bad" role="alert" hidden></div>
+<div class="pair presets" id="ejemplos"><span class="why">Prueba</span><button class="chip" data-num="10">10</button><button class="chip" data-num="36">36</button><button class="chip" data-num="729">729</button><button class="chip" data-num="1296378">1&#8239;296&#8239;378</button></div>
+</article>
+<article class="panel choices">
+<div class="score" id="counts" aria-live="polite"></div>
+<hr class="rule">
+<div id="combs"><div id="pick" hidden><label for="selectG" class="caption">Grupo de tres bases</label><select id="selectG"></select></div>
+<div class="flex" style="margin-bottom:12px"><h3>Elige el orden</h3><span id="groupPage" class="why"></span></div>
+<div id="ordenList" role="group" aria-label="Permutaciones distintas"></div></div>
+<div class="why" id="reason"></div>
+<hr class="rule"><div class="flex"><h3>Familia de Mahler</h3><span id="fCount" class="tag"></span></div>
+<p id="mahlerInfo" class="why"></p><button data-go="construir" class="info">Construir una terna con la fórmula</button>
+</article>
+</div></div>
+<div class="tease"><div><h2>¿Qué ocurre cuando crece el número?</h2><p>Encuentra el primer número que tiene 36 representaciones ordenadas.</p></div><button class="primary" data-go="verificar">Explorar los récords</button></div>
+</section>
+<section class="view" id="construir" aria-labelledby="t2" hidden>
+<div class="head"><div><div class="kicker">Familia de Mahler</div><h1 id="t2">Construye una terna</h1><p>En vez de probar números al azar, elige dos enteros. Una identidad garantiza que los tres cubos sumen exactamente lo que buscamos.</p></div></div>
+<div class="grid"><div class="stack"><div class="stage"><div class="stageTop flex"><span class="label">Terna generada</span><span class="tag">Identidad exacta</span></div><div id="built" aria-live="polite"></div><div class="under flex"><div id="builtInfo"></div><button class="smallbtn light" id="seeGenerated">Ver todas</button></div></div>
+<div class="panel"><h2>Cómo se obtiene</h2><div class="eq">x = j⁴ &nbsp; &nbsp; y = 9v³j − j⁴ &nbsp; &nbsp; z = 9v⁴ − 3vj³</div><div id="genCalc"></div>
+<details><summary>¿De dónde sale esta fórmula?</summary><p>Mahler encontró tres expresiones cuyos cubos suman 1 para cualquier valor de <i>u</i>.</p><div class="eq">f(u) = (9u⁴, 3u − 9u⁴, 1 − 9u³)</div><p>Toma <i>m</i> = 9v⁴ y <i>u</i> = j/(3v). Al multiplicar cada coordenada de f por <i>m</i>, la suma de cubos se multiplica por m³. Si sustituyes y simplificas, obtienes las tres expresiones de arriba.</p><p>La condición 0 &lt; 9u³ &lt; 1 se convierte en 0 &lt; j³ &lt; 3v³. Así se mantienen positivas las tres bases.</p></details></div></div>
+<aside class="stack"><article class="panel"><h2>Elige los parámetros</h2><div class="control">
+<div class="flex"><label for="v">Escala entera <i>v</i></label><b id="vVal">1</b></div><input id="v" type="range" min="1" max="5" value="1" step="1">
+<div class="flex why"><span>1</span><span>5</span></div></div>
+<label class="caption" id="jLabel">Valor de <i>j</i></label><div class="tiles" id="jChoices" role="group" aria-labelledby="jLabel"></div>
+<p id="jLimit" class="why"></p><hr class="rule">
+<div class="data" id="genData"></div>
+<p class="why" id="genNote"></p></article>
+<div class="note"><svg class="icon"><use href="#bulb"/></svg><p><strong>Un experimento.</strong> Prueba con v = 2. La fórmula produce 12 ternas ordenadas. Pulsa «Ver todas» para descubrir las otras 12.</p></div>
+</aside></div>
+<div class="tease"><div><h2>De la identidad al conteo</h2><p>La prueba explica por qué dos parámetros válidos nunca producen el mismo grupo.</p></div><button class="primary" data-go="prueba">Seguir la prueba</button></div>
+</section>
+<section class="view" id="prueba" aria-labelledby="t3" hidden><div class="head"><div><div class="kicker">Resultado parcial · Caso k = 3</div><h1 id="t3">La prueba paso a paso</h1><p>Seis pasos para pasar de una suma concreta al mayor número de representaciones. El último paso necesita una hipótesis adicional.</p></div></div>
+<div class="proofgrid"><div class="steps" id="stepList" role="group" aria-label="Pasos de la prueba"></div>
+<article id="lesson" class="panel lesson" tabindex="-1"></article></div>
+</section>
+<section class="view" id="verificar" aria-labelledby="t4" hidden>
+<div class="head"><div><div class="kicker">Cálculos reproducibles</div><h1 id="t4">Pon a prueba los resultados</h1><p>Estos cálculos se ejecutan en tu dispositivo. Puedes repetirlos, cambiar los límites y comparar las salidas con los programas del proyecto.</p></div></div>
+<div class="col2"><article class="panel"><h2>Récords de representaciones</h2>
+<p>Se recorren las combinaciones a ≤ b ≤ c, se suman sus cubos y se añaden 1, 3 o 6 órdenes al contador de cada suma.</p>
+<div class="controls"><label for="limit">Hasta X =</label><select id="limit"><option value="1000">1 000</option><option value="100000">100 000</option><option value="1000000">1 000 000</option><option value="2000000" selected>2 000 000</option></select><button class="primary" id="runRecords">Enumerar</button></div>
+<div id="recOut" class="checkresult" aria-live="polite"></div>
+<div id="chart"></div></article>
+<article class="panel"><h2>La comprobación módulo 7</h2>
+<p>Para eliminar el grado cinco, una parte de la prueba pregunta si alguno de 2 646 polinomios puede ser un cuadrado al reducir sus coeficientes módulo 7.</p>
+<div class="controls"><button class="primary" id="runSeven">Comprobar los 2 646 casos</button></div>
+<div class="checkresult" id="sevenOut" aria-live="polite"></div>
+<details><summary>¿Qué se compara exactamente?</summary><p>Los restos posibles son 0, 1, …, 6. Cada polinomio de grado cinco con coeficiente principal 1 tiene otros cinco coeficientes. Se generan los 7⁵ = 16 807 cuadrados y se guardan sus coeficientes.</p>
+<p>Otro método reconstruye la única raíz posible de cada candidato desde el término de grado mayor. Los dos resultados deben coincidir. Evaluar solo en siete puntos no bastaría para comparar polinomios de grado diez.</p>
+<p>Se usan las formas A y B del suplemento con h = 1 y B no nulo módulo 7. Las otras ramas requieren el argumento local escrito.</p></details>
+<button class="info" data-step="4">Ver el papel del grado cinco</button>
+</article></div>
+<div class="panel" style="margin-top:20px"><div class="flex" style="flex-wrap:wrap"><h2>Cinco niveles de la construcción</h2><button class="secondary" id="runFive">Recalcular la tabla</button></div>
+<p>Compara el total que predice la identidad de Mahler para su familia con el total de una búsqueda exhaustiva. Selecciona una suma para explorar sus ternas.</p>
+<div class="scroll"><table><thead><tr><th>Escala v</th><th>Suma n = 729v¹²</th><th>Mahler</th><th>Otras</th><th>Total</th></tr></thead><tbody id="levels"></tbody></table></div>
+<div id="checkFive" class="why" aria-live="polite">Datos de referencia del programa verify.py.</div>
+</div>
+<div class="note" style="margin-top:20px"><svg class="icon"><use href="#bulb"/></svg><p><strong>Alcance.</strong> Una enumeración finita establece el resultado en el intervalo examinado. La fórmula para valores arbitrariamente grandes requiere la demostración y la hipótesis indicada.</p></div>
+</section>
+</main>
+<footer><span>frank villarreal &nbsp; · &nbsp; Problema 322 &nbsp; · &nbsp; Resultado parcial</span><button data-open="fuentes">Fuentes, autoría y archivos</button></footer>
+<dialog id="fuentes" aria-labelledby="ftitle"><div class="flex"><h2 id="ftitle">Fuentes y archivos</h2><button aria-label="Cerrar" class="smallbtn" id="closeSources"><svg class="icon"><use href="#close"/></svg></button></div>
+<div class="controls"><a class="primary" href="https://github.com/franhzjo/problem-erdos" rel="noopener" target="_blank">Repositorio en GitHub</a><button class="secondary" id="downloadTable">Guardar tabla CSV</button></div>
+<p>El archivo HTML contiene los cálculos y las explicaciones. Las referencias externas requieren internet.</p>
+<h3>Qué estudia esta app</h3><p>El <a href="https://erdosproblemaday.com/problem/322" rel="noopener" target="_blank">problema de Erdős 322</a> pregunta por sumas de <i>k</i> potencias de grado <i>k</i>. Aquí se estudia el crecimiento para tres cubos positivos y se cuenta cada orden por separado. La pregunta universal sobre cotas inferiores tiene antecedentes negativos en grado cuatro.</p>
+<ol><li><a target="_blank" rel="noopener" href="https://carmamaths.org/resources/mahler/docs/040.pdf">Mahler (1936)</a>. Identidad de las tres potencias cúbicas, fórmula (2).</li>
+<li><a target="_blank" rel="noopener" href="https://doi.org/10.1112/jlms/s1-17.3.139">Mordell (1942)</a>. Identidades polinómicas de grado bajo.</li>
+<li><a target="_blank" rel="noopener" href="https://www.renyi.hu/~p_erdos/1973-17.pdf">Erdős y Szemerédi (1973)</a>. Cota de orden n<sup>1/12</sup>, página 83, pregunta (4).</li>
+<li><a target="_blank" rel="noopener" href="https://hexagonmath.org/pdf/2612.01182v2">Davidson y Wooley</a>. Lema 4.1, página 9. Se explicita su dependencia de la hipótesis débil de Bombieri–Lang.</li>
+<li><a target="_blank" rel="noopener" href="https://hexagonmath.org/2612.02499v1">Kuosa (2026)</a>. Otros exponentes y antecedentes para k = 4.</li></ol>
+<h3>Autoría y límites</h3><p>OpenAI Codex (GPT-6) desarrolló el argumento, los programas y esta explicación por encargo de frank villarreal. Otras instancias del mismo modelo revisaron la prueba. Se envió como resultado parcial para evaluación. La originalidad y la validez del argumento siguen sujetas a revisión externa.</p></dialog>
+<script id="arith">
+'use strict';
+// Todas las cantidades del explorador están por debajo de 2^53.
+// Corregir la aproximación de la raíz mediante comparaciones enteras.
+const cubo = x => x*x*x;
+function raiz(n) {
+  let a=Math.floor(Math.cbrt(n));
+  while(cubo(a)>n) --a;
+  while(cubo(a+1)<=n) ++a;
+  return a;
+}
+function ordenes(t) {
+  const [a,b,c]=t, r=[], seen=new Set();
+  for(const p of [[a,b,c],[a,c,b],[b,a,c],[b,c,a],[c,a,b],[c,b,a]]) {
+    const k=p.join(',');
+    if(!seen.has(k)){ r.push(p); seen.add(k); }
+  }
+  return r;
+}
+const clave=t=>[...t].sort((a,b)=>a-b).join(',');
+function mahler(n) {
+  const m=raiz(n);
+  if(cubo(m)!==n) return {m:null,t:null,T:0,lista:[]};
+  let t=1;
+  for(let i=2; i*i*i*i<=9*m; ++i) if((9*m)%(i*i*i*i)===0)t=i;
+  // j/t < 9^(-1/3), es decir 9j^3 < t^3. La igualdad es imposible.
+  const lista=[];
+  for(let j=1;9*cubo(j)<cubo(t);++j){
+    const x=(9*m/(t**4))*(j**4);
+    const y=(3*m/t)*j-x;
+    const z=m-(9*m/cubo(t))*cubo(j);
+    lista.push([x,y,z]);
+  }
+  return {m,t,T:lista.length,lista};
+}
+function resolver(n) {
+  if(!Number.isSafeInteger(n)||n<1||n>1e12)throw new RangeError('Usa un entero de 1 a 10¹².');
+  const k=raiz(n), c=Float64Array.from({length:k+1},(_,i)=>cubo(i)), grupos=[];
+  const f=mahler(n), fam=new Set(f.lista.map(clave));
+  let total=0;
+  // En cada fila y aumenta o z disminuye. Ningún par y <= z queda sin decidir.
+  for(let x=1;3*c[x]<=n && x<=k;++x){
+    const r=n-c[x];
+    let y=x,z=raiz(r-c[y]);
+    while(y<=z){
+      const suma=c[y]+c[z];
+      if(suma===r){
+        const bases=[x,y,z], perm=ordenes(bases), esM=fam.has(clave(bases));
+        grupos.push({bases,perm,esM});
+        total+=perm.length;
+        y++;z--;
+      }else if(suma<r) y++; else z--;
+    }
+  }
+  if(grupos.filter(g=>g.esM).length!==f.T)throw Error('Revisar inclusión de Mahler');
+  return {n,grupos,total,f};
+}
+function generar(v,j) {
+  if(!Number.isInteger(v)||v<1||v>5||!Number.isInteger(j)||j<1||cubo(j)>=3*cubo(v))throw RangeError('Parámetro inválido');
+  let m=9*v**4;
+  return {m,n:cubo(m),bases:[j**4,9*cubo(v)*j-j**4,m-3*v*cubo(j)],tope:raiz(3*cubo(v))};
+}
+function records(limite) {
+  if(!Number.isInteger(limite)||limite<1||limite>2000000) throw RangeError('Límite inválido');
+  const r=new Uint32Array(limite+1), cambios=[];
+  for(let a=1;3*cubo(a)<=limite;a++){
+    for(let b=a;cubo(a)+2*cubo(b)<=limite;b++){
+      const t=cubo(a)+cubo(b);
+      for(let c=b;t+cubo(c)<=limite;c++) r[t+cubo(c)]+=a===c?1:(a===b||b===c?3:6);
+    }
+  }
+  let max=0, primero=null;
+  for(let i=1;i<=limite;i++) if(r[i]>max){max=r[i];primero=i;cambios.push([i,max]);}
+  return {max,primero,cambios,r};
+}
+// Polinomios en F_7, coeficiente constante primero. Ningún paso usa muestreo.
+function certificado() {
+  const mod=x=>((x%7)+7)%7;
+  const mul=(...args)=>args.reduce((a,b)=>{
+    if(typeof b==='number')b=[b];
+    const t=Array(a.length+b.length-1).fill(0);
+    a.forEach((x,i)=>b.forEach((y,j)=>{t[i+j]=mod(t[i+j]+x*y);}));
+    return t;
+  },[1]);
+  const add=(...ps)=>Array.from({length:Math.max(...ps.map(t=>t.length))},(_,i)=>mod(ps.reduce((r,p)=>r+(p[i]||0),0)));
+  const sq=new Set();
+  for(let i=0;i<16807;i++){
+    let w=Array.from({length:5},(_,k)=>Math.floor(i/(7**k))%7);w.push(1);
+    sq.add(mul(w,w).join(''));
+  }
+  const casos=[0,1].map(()=>({n:0,si:0,fallos:[0,0,0,0,0],ejemplo:null}));
+  function probar(c,b,B,H,Q,J,L) {
+    const U=[b,0,1];
+    const g=add(mul(36,Q,Q,U,U,U),mul(-L*5,Q,Q),mul(-36,B,H,Q,U,U),mul(12,B*B,H,H,U),mul(4*5,B**3,J));
+    const w=[0,0,0,0,0,1];
+    for(let j=4;j>=0;j--)w[j]=mod((g[j+5]-mul(w,w)[j+5])*4);
+    const w2=mul(w,w);
+    let d=10;
+    while(d>=0&&g[d]===w2[d])d--;
+    if((d<0)!==sq.has(g.join(''))||d>4)throw Error('Los dos métodos discrepan.');
+    const st=casos[c];
+    st.n++;
+    if(d<0){st.si++}else{st.fallos[4-d]++;if(!st.ejemplo)st.ejemplo={g,w,w2,d};}
+  }
+  for(let b=0;b<7;b++)for(let p=0;p<7;p++)for(let B=1;B<7;B++){
+    for(let d=0;d<7;d++)probar(0,b,B,[1],[d,p,1],[0],1);
+    const H=[p,1],Q=add(mul(H,H),H,[1]);
+    for(const L of [0,1])probar(1,b,B,H,Q,[1-p,-1],L);
+  }
+  return {num:sq.size,casos};
+}
+</script>
+<script id="interfaz">
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
+const plural=(n,s,p)=>n===1?s:p;
+const lbl=(n,s,p)=>fmt(n)+' '+plural(n,s,p);
+let answer=resolver(729),group=0,ord=0,apart=false,v=1,j=1,step=0,active='explorar';
+const coeffColors=[['#8ccdff','#3995ee','#1d62c6','#497ef8'],['#ffd493','#ffab53','#d97333','#ff9e45'],['#98f3db','#42d4b0','#129c8a','#2fd6b3']];
+function poly(pts,fill,stroke='#f7ffff',o=.44,width=.95){
+  return '<polygon points="'+pts.map(p=>p.map(z=>z.toFixed(2)).join(',')).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-opacity="'+o+'" stroke-width="'+width+'" stroke-linejoin="round"/>';
+}
+const line=(x1,y1,x2,y2,op=.33,w=.9)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="white" stroke-opacity="'+op+'" stroke-width="'+w+'"/>';
+// Tres cubos isométricos a la misma escala. Las capas se recorren de abajo arriba.
+function dibujo(t,expand,id){
+  const max=Math.max(...t);
+  const cells=t.map(a=>a<=12?a:1);
+  let out='<svg role="img" aria-label="Cubos de aristas '+t.join(', ')+'" viewBox="0 0 720 317" xmlns="http://www.w3.org/2000/svg"><defs>'+
+    '<pattern id="iso'+id+'" width="58" height="30" patternUnits="userSpaceOnUse"><path d="M0 0 58 30M0 30 58 0" stroke="#9ebdd5" stroke-width=".65" opacity=".2" fill="none"/></pattern>'+
+    '<linearGradient id="fade'+id+'" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset="0.55" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>'+
+    '<mask id="mf'+id+'"><rect width="720" height="265" fill="url(#fade'+id+')"/></mask></defs>'+
+    '<rect x="0" y="36" width="720" height="236" fill="url(#iso'+id+')" mask="url(#mf'+id+')"/>';
+  t.forEach((a,i)=>{
+    const cx=122+i*238, cy=246, color=coeffColors[i], n=cells[i], w=(expand?81:91)*a/max;
+    const d=w*.55,h=w*1.145, gap=expand&&n>1?Math.min(10,34/(n-1)):0;
+    out+='<g transform="translate('+cx+',0)">';
+    out+=poly([[0,cy+5],[-w-7,cy-d],[0,cy-2*d-3],[w+7,cy-d]],'#081829','none');
+    if(w<12)out+='<circle cx="0" cy="'+(cy-h/2-d)+'" r="'+Math.max(10,w+9)+'" fill="none" stroke="'+color[0]+'" stroke-opacity=".55" stroke-dasharray="3 4"/>';
+    const count=gap?n:1;
+    for(let k=0;k<count;k++){
+      const b=cy-(h/count+gap)*k, y=b-h/count;
+      for(const side of [-1,1]){
+        const x=side*w;
+        out+=poly([[0,b],[x,b-d],[x,y-d],[0,y]],side<0?color[1]:color[2]);
+        for(let l=1;l<n;l++){
+          const z=l/n;
+          out+=line(x*z,b-d*z,x*z,y-d*z);
+          if(!gap)out+=line(0,b-h*z,x,b-h*z-d);
+        }
+      }
+      out+=poly([[0,y],[-w,y-d],[0,y-2*d],[w,y-d]],color[0]);
+      for(let l=1;l<n;l++){
+        const z=l/n;
+        for(let side of [-1,1])out+=line(side*w*z,y-d*z,side*w*(z-1),y-d*z-d,.64,.87);
+      }
+    }
+    out+='<g text-anchor="middle" font-family="Segoe UI,Arial,sans-serif"><text y="278" fill="'+color[0]+'" font-size="21" font-weight="600">'+('xyz'[i])+' = '+fmt(a)+'</text><text y="303" font-size="17" fill="#c8d9e7">'+fmt(cubo(a))+' u³</text></g></g>';
+  });
+  return out+'</svg>';
+}
+function escena(t,n,expand,id){
+  const long=n>999999999?' extra':n>99999?' largo':'';
+  return '<div class="formula'+long+'" aria-label="'+t.map(a=>a+' al cubo').join(' más ')+' igual a '+n+'">'+t.map((a,i)=>'<span class="c'+'xyz'[i]+'">'+a+'³</span>').join('<i>+</i>')+'<i>=</i><span>'+fmt(n)+'</span></div>'+
+    '<div class="vols">'+t.map(a=>fmt(cubo(a))).join(' + ')+'</div><div class="scene">'+dibujo(t,expand,id)+'</div>';
+}
+function ver(n,desired){
+  answer=resolver(n); group=0;ord=0;apart=false;
+  if(desired){
+    const idx=answer.grupos.findIndex(g=>clave(g.bases)===clave(desired));
+    if(idx>=0){group=idx;ord=answer.grupos[idx].perm.findIndex(t=>t.join()===desired.join());}
+  }
+  const {f,grupos,total}=answer;
+  $('number').value=String(n);$('problemMsg').hidden=true;
+  $('number').removeAttribute('aria-invalid');
+  document.querySelectorAll('#ejemplos button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.num===n)));
+  $('counts').innerHTML='<b>'+total+'</b><div><strong>'+plural(total,'terna ordenada','ternas ordenadas')+'</strong><span class="why">'+lbl(grupos.length,'grupo de bases','grupos de bases')+' para n = '+fmt(n)+'</span></div>';
+  $('pick').hidden=grupos.length<2;
+  $('selectG').innerHTML=grupos.map((g,i)=>'<option value="'+i+'">'+g.bases.join(' · ')+' &nbsp; ('+lbl(g.perm.length,'orden','órdenes')+')'+(g.esM?' · Mahler':'')+'</option>').join('');
+  if(total)$('selectG').value=String(group);
+  $('fCount').textContent=(6*f.T)+' de '+total;
+  $('mahlerInfo').textContent=f.m===null?'El número elegido no es un cubo perfecto. Esta familia solo aporta ternas en los cubos perfectos.':f.T?'Como '+fmt(n)+' = '+fmt(f.m)+'³, la fórmula da '+lbl(f.T,'grupo','grupos')+' de seis órdenes. '+(total===6*f.T?'Así se obtienen todas las ternas en este caso.':'Quedan '+(total-6*f.T)+' ternas fuera de la familia.'):'Aunque '+fmt(n)+' es un cubo perfecto, no hay un parámetro admisible de Mahler para esta suma.';
+  renderGroup();
+}
+function renderGroup(){
+  const {n,grupos,total}=answer, g=grupos[group];
+  $('combs').hidden=!g;$('orderBar').hidden=!g;$('layersBtn').hidden=!g;
+  if(!g){
+    $('tripleCaption').textContent='Búsqueda exacta';
+    $('visual').innerHTML='<div class="blank"><svg class="icon"><use href="#cube"/></svg><strong>Sin ternas para '+fmt(n)+'</strong><p>'+(n<3?'La menor suma posible es 1³ + 1³ + 1³ = 3.':'Ningún grupo de tres cubos positivos da este número. También se han permitido bases repetidas.')+'</p><button class="smallbtn light" data-num="729">Volver al ejemplo 729</button></div>';
+    $('reason').textContent='La búsqueda considera enteros positivos. El cero y las bases negativas quedan excluidos.';
+    $('context').innerHTML='<p><strong>También hay huecos.</strong> Por eso estudiamos el máximo que se alcanza hasta un límite X. Un número sin representaciones no obliga a que el máximo baje.</p>';
+    return;
+  }
+  const a=g.perm[ord],p=g.perm.length;
+  const canSplit=Math.max(...a)>1&&Math.max(...a)<=12;
+  if(!canSplit)apart=false;
+  $('layersBtn').hidden=!canSplit;
+  $('layersBtn').querySelector('span').textContent=apart?'Unir capas':'Separar capas';
+  $('layersBtn').setAttribute('aria-pressed',String(apart));
+  $('tripleCaption').textContent='Terna '+(ord+1)+' de '+p+(grupos.length>1?' · Grupo '+(group+1):'');
+  $('visual').innerHTML=escena(a,n,apart,'vis');
+  $('ordTitle').textContent=apart?'Cada capa tiene lado × lado':g.esM?'Grupo de la familia de Mahler':'Suma de tres cubos positivos';
+  $('ordDesc').textContent=apart?'Ejemplo: '+Math.max(...a)+' capas de '+Math.max(...a)**2+' unidades.':Math.max(...a)>12?'Escala común. Se omite la cuadrícula en aristas mayores de 12.':p===1?'Las tres bases son iguales.':'Cambia el orden y observa qué se conserva.';
+  for(const id of ['backOrd','nextOrd'])$(id).disabled=p<2;
+  $('groupPage').textContent=grupos.length>1?'Grupo '+(group+1)+'/'+grupos.length:'';
+  const wide=Math.max(...a)>99;
+  $('ordenList').classList.toggle('wide',wide);
+  $('ordenList').innerHTML=g.perm.map((t,i)=>'<button class="turn'+(i===ord?' on':'')+(wide?' compact':'')+'" aria-pressed="'+(i===ord)+'" data-ord="'+i+'">('+t.join(wide?',':', ')+')</button>').join('');
+  $('reason').textContent=p===6?'Hay tres opciones para la primera posición, dos para la segunda y una para la última. Tenemos 3 × 2 × 1 = 6 órdenes.':p===3?'Dos bases son iguales. Solo cambia dónde colocas la base distinta, así que quedan 3 órdenes.':'Las tres bases son iguales. Al intercambiarlas se obtiene siempre la misma terna.';
+  const extras=total-answer.f.T*6;
+  $('context').innerHTML=n===729?'<p><strong>¿Por qué hay seis?</strong> Una arista de 6 ocupa 6 × 6 × 6 = 216 unidades cúbicas. Al añadir 1 y 512 obtenemos 729. Las tres bases son distintas y cada orden cuenta una vez.</p>':
+    grupos.length>1?'<p><strong>Más de un grupo.</strong> Si ignoras el orden, quedan '+grupos.length+' grupos distintos. Sumando sus permutaciones obtienes '+grupos.map(g=>g.perm.length).join(' + ')+' = '+total+'. '+(extras&&answer.f.T?'La construcción de Mahler explica solo una parte.':'')+'</p>':
+    '<p><strong>Una sola combinación de bases.</strong> El grupo '+g.bases.join(', ')+' produce '+lbl(p,'terna ordenada','ternas ordenadas')+'. '+(p!==6?'Prueba con 36 para ver qué cambia cuando las tres bases son distintas.':'Prueba con 10 para ver qué ocurre cuando una base se repite.')+'</p>';
+}
+function construir(){
+  const data=generar(v,j),{bases,n,m,tope}=data;
+  $('vVal').textContent=v;
+  $('jChoices').innerHTML=Array.from({length:tope},(_,k)=>'<button class="chip" data-j="'+(k+1)+'" aria-pressed="'+(k+1===j)+'">'+(k+1)+'</button>').join('');
+  $('jLimit').textContent='Se exige j³ < 3v³. Ahora '+j+'³ = '+cubo(j)+' < '+3*cubo(v)+'. El primer valor excluido es '+(tope+1)+' porque su cubo vale '+cubo(tope+1)+'.';
+  $('built').innerHTML=escena(bases,n,false,'gen');
+  $('builtInfo').innerHTML='<strong>Grupo '+j+' de '+tope+'</strong><small>Seis órdenes por cada j</small>';
+  $('genCalc').innerHTML='<p>Con <b>v = '+v+'</b> y <b>j = '+j+'</b> se obtienen estas tres aristas.</p><div class="data"><div><span>x = '+j+'⁴</span><code>'+fmt(bases[0])+'</code></div><div><span>y = 9 · '+v+'³ · '+j+' − '+j+'⁴</span><code>'+fmt(bases[1])+'</code></div><div><span>z = 9 · '+v+'⁴ − 3 · '+v+' · '+j+'³</span><code>'+fmt(bases[2])+'</code></div></div><p>La suma de sus cubos es exactamente (9 · '+v+'⁴)³ = <strong>'+fmt(n)+'</strong>.</p>';
+  $('genData').innerHTML='<div><span>m = 9v⁴</span><code>'+fmt(m)+'</code></div><div><span>n = m³</span><code>'+fmt(n)+'</code></div><div><span>Grupos válidos</span><code>'+tope+'</code></div><div><strong>Ternas de Mahler</strong><code>6 × '+tope+' = '+6*tope+'</code></div>';
+  $('genNote').textContent='Cambiar j conserva la suma. Cambiar v genera un nuevo nivel. Los cubos grandes se dibujan sin malla para facilitar la lectura.';
+}
+
+const titulos=['La pregunta','Una identidad','El conteo exacto','La cota inferior','Las otras ternas','El paso condicional'];
+let usarBL=false,mi=9;
+function leccion(k){
+  step=k;
+  let content;
+  if(k===0)content=`<h2>¿Qué estamos contando?</h2>
+  <p>Escribe una suma de tres cubos positivos como <b>x³ + y³ + z³ = n</b>. Llamamos <i>r</i>₃(n) al número de ternas ordenadas que dan esa suma. Cambiar dos bases distintas cuenta como otra representación.</p>
+  <div class="eq">1³ + 6³ + 8³ = 729<br>8³ + 6³ + 1³ = 729</div>
+  <p>Son dos ternas de las seis que dan 729. En cambio, 1³ + 1³ + 2³ = 10 admite solo tres órdenes, porque los dos unos son indistinguibles.</p>
+  <h3>Del número al récord</h3><p>Algunos enteros carecen de ternas. Para estudiar los casos más abundantes fijamos un límite X y elegimos la suma que más ternas tenga hasta allí.</p>
+  <div class="eq">M₃(X) = máx { r₃(n) &nbsp;|&nbsp; 1 ≤ n ≤ X }</div>
+  <p>Una terna da información sobre un solo número. Una regla que genera muchas ternas para valores crecientes de n permite demostrar cuánto debe crecer, como mínimo, ese récord.</p>
+  <div class="note"><p><strong>El alcance del problema.</strong> La pregunta original abarca todos los grados k ≥ 3. Estudiamos el caso de los cubos y, dentro de él, el conteo puntual y su máximo.</p></div>`;
+  if(k===1)content=`<h2>Una regla que siempre suma 1</h2>
+  <p>En 1936, Mahler utilizó una identidad que genera tres números racionales a partir de un parámetro u. Si sus cubos suman 1, multiplicar las tres bases por m nos lleva al nivel m³.</p>
+  <div class="eq">f(u) = (9u⁴, 3u − 9u⁴, 1 − 9u³)</div>
+  <p>Para verlo sin aproximaciones toma u = 1/3. Los tres valores son 1/9, 8/9 y 6/9. Al multiplicarlos por 9 aparecen las bases 1, 8 y 6.</p>
+  <div class="eq">(1/9)³ + (8/9)³ + (6/9)³ = 1</div>
+  <details open><summary>Comprueba la cancelación</summary>
+  <p>Para A = 9u⁴ y B = 3u − 9u⁴, usa A³ + B³ = (A + B)³ − 3AB(A + B). De aquí salen dos expresiones.</p>
+  <div class="eq mini">A³ + B³ = 27u³ − 243u⁶ + 729u⁹<br>(1 − 9u³)³ = 1 − 27u³ + 243u⁶ − 729u⁹</div>
+  <p>Al sumarlas solo queda 1. Para exigir las tres bases positivas hay que restringir el parámetro a <b>0 &lt; 9u³ &lt; 1</b>.</p></details>
+  <details><summary>¿Por qué la familia solo aparece en cubos perfectos?</summary><p>Supón que (x,y,z) = Lf(u) tiene tres coordenadas enteras positivas. Entonces 3u³ = x/(x+y) es racional y L = z/(1−9u³) también lo es. Si L³ = n es entero, al escribir L en fracción irreducible su denominador debe ser 1. Por tanto L = m es entero y u = (x+y)/(3m) es racional.</p></details>`;
+  if(k===2)content=`<h2>Contar sin repetir</h2>
+  <p>Fija n = m³ y escribe u como fracción irreducible. Para que 9mu⁴ sea entero, la cuarta potencia de su denominador tiene que dividir a 9m. Sea <b>t</b> el mayor entero positivo tal que t⁴ divide a 9m.</p>
+  <p>Todo denominador válido divide a t. Es suficiente probar u = j/t, porque t divide a 3m y t³ divide a 9m. La positividad se transforma en 9j³ &lt; t³.</p>
+  <div class="eq">T(n) = ⌊ t / ∛9 ⌋ &nbsp; &nbsp; · &nbsp; &nbsp; r₃(n) ≥ 6T(n)</div>
+  <p>Los corchetes ⌊ ⌋ toman la parte entera inferior. El extremo superior es irracional y no se incluye. Para las sumas que no son cubos perfectos ponemos T(n) = 0.</p>
+  <div class="controls"><label for="pruebaM">Elige m</label><select id="pruebaM">${[1,9,16,144,729,2304,5625].map(x=>'<option '+(x===mi?'selected':'')+' value="'+x+'">'+x+'</option>').join('')}</select></div><div class="note" id="countExp" aria-live="polite"></div>
+  <details><summary>¿Por qué cada parámetro aporta exactamente seis?</summary><p>La primera coordenada es menor que la segunda, pues su proporción dentro de la suma de ambas es 3u³ &lt; 1/3. La tercera se reconoce por el exponente del primo 3 en cada racional antes de multiplicar por m.</p>
+  <p>Llama h a ese exponente en u. Por ejemplo, para u = 1/3 se obtiene h = −1. Un exponente negativo significa que hay más factores de 3 en el denominador.</p>
+  <div class="scroll"><table><thead><tr><th>Caso</th><th>Primera</th><th>Segunda</th><th>Tercera</th></tr></thead><tbody><tr><td>h ≥ 0</td><td>2+4h</td><td>1+h</td><td>0</td></tr><tr><td>h &lt; 0</td><td>2+4h</td><td>2+4h</td><td>2+3h</td></tr></tbody></table></div>
+  <p>En la primera fila todos los exponentes son no negativos y el tercero es el mínimo único. En la segunda todos son negativos y el tercero es el máximo único. Reconocida la tercera entrada, la igualdad z/m = 1 − 9u³ recupera u. Así quedan tres bases distintas y ningún grupo se repite.</p></details>`;
+  if(k===3)content=`<h2>Una familia que alcanza la constante</h2><p>Por definición, t⁴ ≤ 9m. Como n = m³, esto acota el aporte de la familia de Mahler.</p>
+  <div class="eq"><span>6T(n) ≤ 6(9m)<sup>1/4</sup>/∛9</span> <span>= 6 · 3<sup>−1/6</sup> n<sup>1/12</sup></span></div>
+  <p>Buscamos casos en los que t⁴ = 9m. Basta elegir m = 9v⁴ para cualquier entero v ≥ 1. Entonces 9m = (3v)⁴ y t = 3v. Por eso en el constructor usamos</p>
+  <div class="eq">n = 729v¹² &nbsp; &nbsp; · &nbsp; &nbsp; 6T(n) = 6⌊∛3 · v⌋</div>
+  <p>Para un límite X ≥ 729, toma el mayor v que permita n ≤ X. Es la parte entera de (X/729)<sup>1/12</sup>. Cada redondeo pierde menos de una unidad antes de multiplicar por su constante.</p>
+  <div class="eq">M₃(X) ≥ 6 · 3<sup>−1/6</sup> X<sup>1/12</sup> − O(1)</div>
+  <p>El término O(1) significa que la pérdida está acotada por una cantidad fija, incluso si X sigue creciendo. Esta cota inferior es incondicional.</p>
+  <div class="note"><p><strong>Falta la otra dirección.</strong> Las demás ternas también cuentan. En 144³ la familia aporta 12 de las 24. ¿Podría otra familia cambiar el término principal?</p></div>`;
+  if(k===4)content=`<h2>Qué ocurre en una curva fija</h2>
+  <p>Una dirección [x : y : z] recuerda las proporciones de la terna. Por ejemplo, (1, 6, 8) y (2, 12, 16) tienen la misma dirección. Al fijar la suma n, como máximo una escala positiva funciona.</p>
+  <p>La prueba acota las ternas que quedan fuera de la familia de Mahler cuando sus direcciones están en una curva algebraica fija. Este es el esquema de la sección 4 del manuscrito.</p>
+  <ol><li><strong>Curvas de género positivo.</strong> Tras separar unos pocos puntos excepcionales, Faltings da finitud en género al menos dos. En género uno, Mordell–Weil y la teoría de alturas dan a lo sumo una potencia de log(2n).</li>
+  <li><strong>Curvas racionales.</strong> Se parametrizan con tres formas binarias de grado e. Si la suma de sus cubos tiene dos raíces proyectivas distintas, dos factores lineales permiten contar mediante divisores de ideales y unidades. El conteo es O(n<sup>ε</sup>) para todo ε positivo.</li>
+  <li><strong>Una raíz.</strong> Un cambio de variable transforma la suma en cv<sup>3e</sup>. Ahora los denominadores permitidos dan una cota O(n<sup>1/(3e)</sup>). Por tanto importa clasificar los grados pequeños.</li></ol>
+  <details><summary>De dónde sale el exponente 1/(3e)</summary>
+  <p>Tras quitar un divisor común uniformemente acotado se obtiene av<sup>e</sup> = N, donde N es una constante fija por n<sup>1/3</sup>. Si N no es entero, no hay ternas. En cada denominador v hay O(φ(v)) numeradores coprimos posibles.</p>
+  <p>Sea b el mayor entero cuya potencia e divide a N. Esos v son los divisores de b, y la suma de φ(v) sobre ellos es b. Como b ≤ N<sup>1/e</sup>, aparece el exponente buscado. La función φ cuenta los enteros entre 1 y v coprimos con v.</p></details>
+  <h3>Por qué importa descartar el grado cinco</h3>
+  <p>Los grados de uno a cuatro solo dejan la familia positiva de Mahler. El suplemento excluye el grado cinco mediante dos formas normales y un análisis local en el primo 7. Una parte se comprueba con los 2 646 casos de la pestaña Verificar. Queda e ≥ 6.</p>
+  <div class="eq">1/(3 · 6) = 1/18</div>
+  <p>Sin ese suplemento, la misma estrategia daría 1/15. El argumento completo de la clasificación y los cambios de escala se encuentra en PROOF.md y QUINTIC.md.</p>
+  <div class="note amber"><p><strong>La limitación.</strong> La constante depende de la curva elegida. Sumar sobre infinitas curvas distintas no da una cota uniforme para todas las direcciones.</p></div>`;
+  if(k===5)content=`<h2>¿Podemos pasar a todas las ternas?</h2>
+  <p>El paso decisivo separa las direcciones que caen en un conjunto algebraico fijo de las que quedan fuera. Activa la hipótesis para ver qué permite concluir el argumento.</p>
+  <label class="checkrow"><input type="checkbox" id="bl" ${usarBL?'checked':''}>Suponer la versión débil de Bombieri–Lang</label>
+  <div id="conclusion" aria-live="polite"></div>
+  <details><summary>Ver el argumento de las dilataciones</summary>
+  <p>Bajo esa hipótesis, el lema 4.1 de Davidson y Wooley para k = 3 y d = 12 da un polinomio fijo no nulo H. Fuera de H = 0 hay O(P<sup>1/6</sup>) soluciones enteras dentro de la caja de radio P para cada nivel, uniformemente en ese nivel.</p>
+  <p>Elige una componente homogénea no nula Hⱼ. Para una terna w con Hⱼ(w) ≠ 0, el polinomio H(Tw) no es cero como polinomio. Algún entero i entre 1 y grado(H) + 1 cumple H(iw) ≠ 0.</p>
+  <p>Para cada i cuenta las dilataciones distintas iw en el nivel i³n con P = i n<sup>1/3</sup>. El coste por dilatación es O(n<sup>1/18</sup>). Solo hay un número fijo de dilataciones. Las direcciones restantes cumplen Hⱼ = 0 y las controla el paso 5.</p></details>
+  <details><summary>Cómo leer los dos exponentes</summary><p>La potencia 1/12 domina a 1/18 porque su cociente es X<sup>1/36</sup>. La fórmula describe el comportamiento a gran escala. La notación O no proporciona aquí una constante numérica con la cual predecir el máximo exacto para un X pequeño.</p></details>
+  <p style="margin-top:1.3rem">El envío presenta esta conclusión como condicional. La verificación numérica de ejemplos no establece esa hipótesis ni certifica la originalidad del resultado.</p>`;
+  $('stepList').innerHTML=titulos.map((s,i)=>'<button data-step="'+i+'" '+(i===step?'aria-current="step"':'')+'><span>'+(i+1)+'</span>'+s+'</button>').join('');
+  $('lesson').innerHTML='<span class="tag '+(k===5?'orange':'')+'">Paso '+(k+1)+' de 6 · '+(k===0?'Definiciones':k===5?'Dependencia externa':'Incondicional')+'</span>'+content+
+  '<div class="subnav"><button class="secondary" '+(k?'data-step="'+(k-1)+'"':'data-go="explorar"')+'>'+(k?'Anterior':'Explorar')+'</button><button class="primary" '+(k<5?'data-step="'+(k+1)+'"':'data-go="verificar"')+'>'+(k<5?'Siguiente paso':'Verificar cálculos')+'</button></div>';
+  if(k===2){
+    const update=()=>{mi=+$('pruebaM').value;const f=mahler(cubo(mi));$('countExp').innerHTML='<div><strong>n = '+fmt(cubo(mi))+'</strong><p>9m = '+fmt(9*mi)+'. La mayor cuarta potencia que lo divide es '+f.t+'⁴ = '+fmt(f.t**4)+'. Entonces t = '+f.t+' y T = '+f.T+'. La familia aporta '+(6*f.T)+' ternas.</p><button class="info" data-num="'+cubo(mi)+'">Comprobar en el explorador</button></div>'};
+    $('pruebaM').onchange=update;update();
+  }
+  if(k===5){
+    const update=()=>{usarBL=$('bl').checked;$('conclusion').innerHTML=usarBL?`<div class="note amber"><p><strong>Con la hipótesis.</strong> El lema externo controla las soluciones fuera del conjunto excepcional. La prueba del paso 5 cubre las restantes.</p></div>
+    <div class="eq">0 ≤ r₃(n) − 6T(n) ≤ C n<sup>1/18</sup></div><p>C es una constante independiente de n. Combinando la cota superior con la construcción del paso 4 resulta</p>
+    <div class="eq"><span>M₃(X) = 6 · 3<sup>−1/6</sup> X<sup>1/12</sup></span> <span>+ O(X<sup>1/18</sup>).</span></div>`:`<div class="note"><p><strong>Sin añadir la hipótesis.</strong> Conservamos el conteo exacto de Mahler, el control sobre curvas fijas y esta cota inferior.</p></div>
+    <div class="eq">M₃(X) ≥ 6 · 3<sup>−1/6</sup> X<sup>1/12</sup> − O(1)</div>
+    <p>En este argumento falta la cota superior global para las demás ternas.</p>`};
+    $('bl').onchange=update;update();
+  }
+}
+
+const referencia=[[1,729,6,6],[2,2985984,12,24],[3,387420489,24,30],[4,12230590464,30,96],[5,177978515625,42,84]];
+let tabla=referencia;
+function filas(){
+  $('levels').innerHTML=tabla.map(([k,n,f,r])=>'<tr><td>'+k+'</td><td><button data-num="'+n+'" aria-label="Explorar '+n+'">'+fmt(n)+'</button></td><td>'+f+'</td><td>'+(r-f)+'</td><td><b>'+r+'</b></td></tr>').join('');
+}
+function tarea(btn,output,fn){
+  if(btn.disabled)return;
+  const nom=btn.textContent;btn.disabled=true;btn.textContent='Calculando…';
+  $(output).textContent='Calculando en este dispositivo…';
+  setTimeout(()=>{try{fn()}catch(e){$(output).textContent='El cálculo se detuvo. '+e.message}
+    finally{btn.disabled=false;btn.textContent=nom}},30);
+}
+function recordsVista(){
+  const lim=+$('limit').value;
+  const {max,primero,cambios}=records(lim);
+  $('recOut').innerHTML='<strong>M₃('+fmt(lim)+') = '+max+'</strong><p>Se alcanza por primera vez en <button class="info" style="display:inline;width:auto;margin:0" data-num="'+primero+'">'+fmt(primero)+'</button>.</p>';
+  // Eje horizontal logarítmico. La función máxima es constante entre récords.
+  const X=n=>42+452*Math.log(n)/Math.log(lim),Y=m=>195-158*m/max;
+  let path='M42 195';
+  for(const [n,m] of cambios)path+=' H'+X(n)+' V'+Y(m);
+  path+=' H494';
+  let svg='<svg class="chart" viewBox="0 0 532 245" role="img" aria-label="Máximo acumulado, desde 1 hasta '+lim+'"><g font-size="16" font-family="Arial, sans-serif" fill="#385268">';
+  for(const m of [...new Set([0,Math.round(max/2),max])]){
+    svg+='<path d="M42 '+Y(m)+' H494" stroke="#bdd2d5" stroke-width="1"/><text x="32" y="'+(Y(m)+5)+'" text-anchor="end">'+m+'</text>';
+  }
+  svg+='<path fill="#c6eee7" opacity=".68" d="'+path+' V195 H42 Z"/><path fill="none" stroke="#007368" stroke-width="3" d="'+path+'"/>';
+  for(const [n,m] of cambios)svg+='<circle cx="'+X(n)+'" cy="'+Y(m)+'" r="4" fill="#006b60" stroke="#fff"><title>n = '+fmt(n)+', máximo '+m+'</title></circle>';
+  for(const n of [1,Math.floor(Math.sqrt(lim)),lim])svg+='<text x="'+X(n)+'" y="219" text-anchor="'+(n===lim?'end':'middle')+'">'+fmt(n)+'</text>';
+  svg+='<text x="42" y="21">M₃(X)</text></g></svg>';
+  $('chart').innerHTML=svg+'<p class="why">El eje horizontal muestra X en escala logarítmica. Cada salto marca un nuevo récord.</p><details><summary>Explorar los '+cambios.length+' récords</summary><div class="chartrow">'+cambios.map(([n,m])=>'<button class="chip" data-num="'+n+'">'+fmt(n)+' · '+m+' ternas</button>').join('')+'</div></details>';
+}
+function sieteVista(){
+  const {num,casos}=certificado();
+  const fallos=casos.reduce((a,x)=>a+x.si,0);
+  $('sevenOut').innerHTML='<strong>'+fallos+' cuadrados en '+fmt(casos[0].n+casos[1].n)+' casos</strong><p>Los dos métodos coincidieron. Se generaron '+fmt(num)+' cuadrados posibles.</p><div class="scroll"><table><thead><tr><th>Forma</th><th>Casos</th><th>Cuadrados</th></tr></thead><tbody>'+casos.map((c,i)=>'<tr><td>'+('AB'[i])+'</td><td>'+fmt(c.n)+'</td><td>'+c.si+'</td></tr>').join('')+'</tbody></table></div>'+
+  '<details><summary>Ver dónde difieren los coeficientes</summary><p class="why">Cada celda cuenta cuántas veces el grado indicado fue el primero en discrepar al comparar de mayor a menor.</p><div class="scroll"><table><thead><tr><th>Grado</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr></thead><tbody>'+casos.map((c,i)=>'<tr><td>'+('AB'[i])+'</td>'+c.fallos.map(n=>'<td>'+fmt(n)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>';
+}
+function go(name,k=step){
+  active=name;
+  document.querySelectorAll('.view').forEach(p=>p.hidden=p.id!==name);
+  document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.go===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(name==='construir') construir();
+  if(name==='prueba')leccion(k);
+  if(name==='verificar'&&!$('chart').innerHTML)recordsVista();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function turno(delta){let g=answer.grupos[group];if(!g)return;ord=(ord+delta+g.perm.length)%g.perm.length;renderGroup()}
+$('buscar').addEventListener('submit',e=>{
+  e.preventDefault();const raw=$('number').value.trim();
+  const ok=/^(?:\d+|\d{1,3}(?:[ \u202f\u00a0]\d{3})+)$/.test(raw);
+  const val=Number(raw.replace(/\s/g,''));
+  if(!ok||val<1||val>1e12||!Number.isSafeInteger(val)){
+    $('problemMsg').hidden=false;$('problemMsg').textContent='Escribe un entero entre 1 y 1 000 000 000 000, sin decimales. Se conserva el último resultado válido.';
+    $('number').setAttribute('aria-invalid','true');$('number').focus();return;
+  }
+  ver(val);
+});
+$('layersBtn').onclick=()=>{apart=!apart;renderGroup()};
+$('selectG').onchange=()=>{group=+$('selectG').value;ord=0;apart=false;renderGroup()};
+$('nextOrd').onclick=()=>turno(1);$('backOrd').onclick=()=>turno(-1);
+$('v').oninput=()=>{v=+$('v').value;j=Math.min(j,raiz(3*cubo(v)));construir()};
+$('seeGenerated').onclick=()=>{const {n,bases}=generar(v,j);ver(n,bases);go('explorar')};
+$('limit').onchange=recordsVista;
+$('runRecords').onclick=()=>tarea($('runRecords'),'recOut',recordsVista);
+$('runSeven').onclick=()=>tarea($('runSeven'),'sevenOut',sieteVista);
+$('runFive').onclick=()=>tarea($('runFive'),'checkFive',()=>{
+  const nuevo=referencia.map(([k,n])=>{const q=resolver(n);return [k,n,6*q.f.T,q.total]});
+  tabla=nuevo;filas();$('checkFive').textContent=JSON.stringify(tabla)===JSON.stringify(referencia)?'Los cinco recuentos recalculados coinciden con los resultados de Python.':'Hay una diferencia con la tabla de referencia.';
+});
+$('closeSources').onclick=()=>$('fuentes').close();
+$('downloadTable').onclick=()=>{
+  const csv='v,n,mahler,otras,total\r\n'+tabla.map(([k,n,f,r])=>[k,n,f,r-f,r].join(',')).join('\r\n')+'\r\n';
+  const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));el.download='Erdos322_niveles.csv';document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),2000);
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const d=b.dataset;
+  if(d.go)go(d.go);
+  else if(d.num){ver(+d.num);if(active!=='explorar')go('explorar')}
+  else if(d.ord!==undefined){ord=+d.ord;renderGroup();$('ordenList').querySelector('[aria-pressed="true"]').focus({preventScroll:true})}
+  else if(d.j){j=+d.j;construir();$('jChoices').querySelector('[aria-pressed="true"]').focus({preventScroll:true})}
+  else if(d.step!==undefined){go('prueba',+d.step);$('lesson').focus({preventScroll:true});if(window.innerWidth<810)$('lesson').scrollIntoView({block:'start',behavior:'instant'})}
+  else if(d.open)$(d.open).showModal();
+});
+ver(729);filas();
+</script></body></html>

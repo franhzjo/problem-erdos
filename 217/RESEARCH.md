@@ -1,4 +1,12 @@
-# Investigación 217 · Frank Luis Villarreal Villon
+# Investigación 217 · Frank Luis Villarreal Villón
+
+## Revisión del 22 de diciembre de 2026
+
+La fórmula de partida 3N²/16 − 2N vale −4 para N = 8. Se conservan las estimaciones de clique antes de simplificar, que exigen al menos ocho comparaciones fallidas. [Lema 1](CLIQUE.md) exhibe diez fallos con una reflexión deslizante y compara los resúmenes de Yi Yu en [Zenodo 24732329](https://doi.org/10.5281/zenodo.24732329) y [24755243](https://doi.org/10.5281/zenodo.24755243). El control shift_example.py corrigió dos distancias transcritas y verifica también los 210 determinantes.
+
+Se evita cobrar dos veces los huecos iniciales. Descartar primero los puntos con demasiados huecos mejora la prueba anclada hasta 24√R + 10. Durante las revisiones adversariales surgió otra prueba. En lugar de un ancla común se elige una entrada terminal por fila y se promedian las últimas entradas en las filas excepcionales. Así se obtiene [n ≤ 20√R + 3](TERMINALS.md) para n ≥ 5. Ambas pruebas se basan en desigualdades, sin extrapolar el cálculo de ejemplos.
+
+**Siguiente paso.** Explorar si la multiplicidad 1,…,n−1 impone un orden con pocas eliminaciones. Las cotas inferiores universales no garantizan ese orden.
 
 21 de diciembre de 2026 · Resultado parcial. El [catálogo](https://erdosproblemaday.com/problem/217) y la [base comunitaria](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml) lo registran abierto. Se eligió por la posibilidad de separar la prueba geométrica de los experimentos.
 

@@ -1,16 +1,18 @@
 # Erdős 217 · El orden de los puntos
 
-**Frank Luis Villarreal Villon** · 21 de diciembre de 2026 · Resultado parcial para revisión
+**Frank Luis Villarreal Villón** · 21 de diciembre de 2026 · Resultado parcial para revisión
 
-[Aplicación interactiva](https://franhzjo.github.io/problem-erdos/217/) · [Demostración en inglés](PROOF.md) · [Bitácora](RESEARCH.md) · [Problema](https://erdosproblemaday.com/problem/217)
+[Aplicación interactiva](https://franhzjo.github.io/problem-erdos/217/) · [Lema 1, ejemplo y variación](CLIQUE.md) · [Nueva cota](TERMINALS.md) · [Argumento inicial](PROOF.md) · [Bitácora](RESEARCH.md) · [Problema](https://erdosproblemaday.com/problem/217)
 
 Para cada punto de una lista, mira las distancias a sus vecinos de la derecha, desde el más cercano en la lista hasta el último. Repite hacia la izquierda. Queremos que ambas listas crezcan estrictamente. Podemos ignorar pares de puntos, manteniendo todos los puntos y comparando también las entradas que queden separadas por huecos.
 
-Si hay a lo sumo n − 1 distancias distintas y los puntos están en posición general, el número R de pares ignorados satisface **n ≤ 41√R + 13**. Se cumple para todo orden. La demostración no depende de los programas. Esta condición necesaria deja abierta la existencia de configuraciones de diez o más puntos.
+Si hay a lo sumo n − 1 distancias distintas y los puntos están en posición general, el número R de pares ignorados satisface **n ≤ 20√R + 3 para n ≥ 5**. Se cumple para todo orden. La demostración no depende de los programas. Esta condición necesaria deja abierta la existencia de configuraciones de diez o más puntos.
+
+**Revisión del 22 de diciembre.** El [ejemplo de ocho transiciones](shift_example.py) usa nueve puntos y comprueba diez fallos de 28. Ilustra únicamente el lema del grafo. La cota original 41√R + 13 se reduce a 24√R + 10 mediante un ancla y a 20√R + 3 para n ≥ 5 usando las últimas entradas retenidas. Se comparan las dos notas de diciembre de Yi Yu en [CLIQUE.md](CLIQUE.md).
 
 ## English abstract
 
-For any ordering of n points in the plane with no three collinear, no four concyclic and at most n−1 distinct distances, deleting R unordered pairs to make the retained distances strictly increasing outwards on each side of each vertex requires n ≤ 41√R + 13. The proof counts failures of a one-step distance-preserving shift and bounds rank variation across holes. This gives a quadratic deletion obstruction for every hypothetical large planar crescent. It does not classify all possible sizes.
+For any ordering of n points in the plane with no three collinear, no four concyclic and at most n−1 distinct distances, deleting R unordered pairs to make the retained distances strictly increasing outwards on each side of each vertex requires n ≤ 20√R + 3 for n ≥ 5. The proof counts failures of a one-step distance-preserving shift and bounds rank variation across holes. This gives a quadratic deletion obstruction for every hypothetical large planar crescent. It does not classify all possible sizes.
 
 ## Reproduction
 
@@ -18,6 +20,7 @@ Open index.html in a modern browser. To test the examples, run the following in 
 
 ~~~sh
 python check.py
+python shift_example.py
 node test.cjs
 ~~~
 

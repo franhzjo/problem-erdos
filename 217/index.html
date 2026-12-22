@@ -13,17 +13,28 @@
 <div class="row metric"><div><b>Pares que debes ignorar</b><div class="small">Mínimo para tu orden actual</div></div><span class="num" id="count" aria-live="polite"></span></div>
 <button id="hide" aria-pressed="false">Ocultar esos pares</button><div id="ex" class="example" aria-live="polite"></div></section></div>
 <article id="proof"><div class="tag">Resultado parcial · Prueba independiente del programa</div><h2>Siempre quedan conflictos</h2>
-<p>Si hay como máximo <i>n</i> − 1 distancias distintas, en cualquier orden hacen falta al menos <b>R ≥ ((n − 13) / 41)²</b> eliminaciones cuando n supera 13. Desde cinco puntos siempre se necesita al menos una.</p>
+<p>Si hay como máximo <i>n</i> − 1 distancias distintas, en cualquier orden hacen falta al menos <b>R ≥ ((n − 3) / 20)²</b> eliminaciones para n ≥ 5. Desde cinco puntos siempre se necesita al menos una.</p>
 <div class="row"><label for="n">Tamaño hipotético &nbsp; <input type="number" id="n" min="5" max="1000000" value="100"></label><b id="bound" aria-live="polite"></b></div>
 <p class="small">La cota general puede ser menor que el mínimo exacto de una figura concreta. El cálculo anterior no supone que exista una figura de ese tamaño.</p>
 <details open><summary>Cómo se demuestra</summary><ol>
 <li><b>Compara dos listas desplazadas.</b> Compara cada distancia entre dos puntos con la que hay entre sus sucesores. Si coinciden muchas, los puntos empiezan a comportarse como si un mismo movimiento rígido los llevara a sus sucesores.</li>
 <li><b>Usa la geometría.</b> Cuatro pasos consecutivos del mismo movimiento darían puntos repetidos, tres en línea o cuatro en una circunferencia. Al contar las comparaciones, esto obliga a que muchas fallen.</li>
 <li><b>Cuenta lo que arregla cada eliminación.</b> Se numeran las distancias de menor a mayor. Sin huecos, al avanzar un lugar el rango tiene que subir al menos uno. Al saltar huecos se pierde como máximo una unidad de esa ventaja por cada entrada omitida.</li>
-<li><b>Combina las cuentas.</b> Si se eliminaran muy pocos pares, habría menos comparaciones fallidas de las que exige la geometría. Se obtiene n ≤ 41√R + 13.</li></ol></details>
+<li><b>Combina las cuentas.</b> Si se eliminaran muy pocos pares, habría menos comparaciones fallidas de las que exige la geometría. Se obtiene n ≤ 20√R + 3 para n ≥ 5. Para acotar cada fila se elige una de sus últimas distancias conservadas.</li></ol></details>
+<section style="margin:24px 0;padding:18px;background:#edf3ef;border-radius:16px" id="shifts">
+<div class="tag">Lema 1 · 8 transiciones</div>
+<h3>¿Qué distancia se conserva?</h3>
+<p>Elige dos de los ocho pasos. Compara la distancia entre sus puntos de partida con la distancia entre sus destinos. Los números indican el orden en que se recorren los nueve puntos.</p>
+<svg id="shiftMap" role="img" aria-label="Dos segmentos que comparan las distancias antes y después de avanzar un paso" style="display:block;max-width:450px;width:100%;margin:auto" viewBox="0 0 360 328"></svg>
+<div style="display:flex;gap:15px;align-items:center;flex-wrap:wrap"><label>Primer paso <select style="color:#153346" id="firstT"></select></label><label>Segundo paso <select style="color:#153346" id="lastT"></select></label><button id="nextT">Siguiente par →</button></div>
+<p id="shiftText" aria-live="polite"></p>
+<p>Los pasos 1, 2, 3, 5, 6 y 7 aplican el mismo movimiento a sus puntos de partida. Se avanza una unidad a la derecha y se refleja la altura respecto de la línea y = ½. Los 15 pares que forman entre sí conservan su distancia.</p>
+<p>En las 28 comparaciones hay <b>18 coincidencias y 10 fallos</b>. El lema exige al menos 8 fallos. El dibujo tiene 16 distancias distintas y sirve solo para estudiar el lema.</p>
+<a href="https://github.com/franhzjo/problem-erdos/blob/main/217/CLIQUE.md">Abrir la tabla y la prueba del lema ↗</a>
+</section>
 <p class="note"><b>¿Qué falta?</b> Una configuración podría tener muchos conflictos en todos sus órdenes. La prueba no decide si existen ejemplos de diez o más puntos.</p>
-<div class="row"><a href="https://github.com/franhzjo/problem-erdos/blob/main/217/PROOF.md">Prueba completa ↗</a><a href="https://github.com/franhzjo/problem-erdos/tree/main/217">Datos y código ↗</a></div></article>
-<footer><span>Frank Luis Villarreal Villon · Con OpenAI Codex</span><a href="https://erdosproblemaday.com/problem/217">Enunciado original ↗</a></footer>
+<div class="row"><a href="https://github.com/franhzjo/problem-erdos/blob/main/217/TERMINALS.md">Prueba de la nueva cota ↗</a><a href="https://github.com/franhzjo/problem-erdos/tree/main/217">Datos y código ↗</a></div></article>
+<footer><span>Frank Luis Villarreal Villón · Con OpenAI Codex</span><a href="https://erdosproblemaday.com/problem/217">Enunciado original ↗</a></footer>
 </main>
 <script id="math">
 const P={4:[[0,0],[0,1],[1,1],[1,2]],5:[[0,0],[0,2],[1,1],[1,3],[5,1]],6:[[0,0],[0,2],[1,1],[1,2],[2,1],[2,3]]};
@@ -63,6 +74,37 @@ function set(B){A=B.slice();chosen=-1;hide=false;draw()}
 $('size').onchange=()=>{n=+$('size').value;set(P[n].map((_,i)=>i))};
 $('optimal').onclick=()=>set(best[n]);$('hide').onclick=()=>{hide=!hide;draw()};
 $('shuffle').onclick=()=>{for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[A[i],A[j]]=[A[j],A[i]]}set(A)};
-$('n').oninput=()=>{const x=+$('n').value;$('bound').textContent=Number.isInteger(x)&&x>=5&&x<=1000000?'Al menos '+Math.max(1,Math.ceil(Math.max(0,x-13)**2/1681)).toLocaleString('es-PE')+' pares (cota general)':'Usa un entero de 5 a 1 000 000.'};
+$('n').oninput=()=>{const x=+$('n').value;$('bound').textContent=Number.isInteger(x)&&x>=5&&x<=1000000?'Al menos '+Math.max(1,Math.ceil((x-3)**2/400)).toLocaleString('es-PE')+((x<=23)?' par':' pares')+' (cota general)':'Usa un entero de 5 a 1 000 000.'};
 $('n').oninput();$('size').onchange();
-</script></body></html>
+</script><script id="review-interactive">
+(()=>{
+const el=id=>document.getElementById(id);
+
+const coords=[[0,0],[1,1],[2,0],[3,1],[2,6],[3,-5],[4,6],[5,-5],[8,4]],pairs=[];
+for(let i=1;i<=7;i++)for(let j=i+1;j<=8;j++)pairs.push([i,j]);
+const pos=i=>[43+34*coords[i-1][0],162-23*coords[i-1][1]];
+function squared(i,j){const [x,y]=coords[i-1],[u,v]=coords[j-1];return (x-u)**2+(y-v)**2}
+function segment(i,j,c){const [x,y]=pos(i),[a,b]=pos(j);return '<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="3.5" stroke-linecap="round"/>'}
+function option(i){return '<option value="'+i+'">'+i+' → '+(i+1)+'</option>'}
+const left=el('firstT'),right=el('lastT');
+left.innerHTML=[1,2,3,4,5,6,7].map(option).join('');
+function choose(i,j){
+ left.value=i; right.innerHTML=Array.from({length:8-i},(_,h)=>option(h+i+1)).join('');right.value=j;
+ let svg='<path d="M16 150.5H342" stroke="#769093" stroke-dasharray="5 5"/>';
+ svg+=segment(i,j,'#00598b')+segment(i+1,j+1,'#be4617');
+ for(let k=1;k<=9;k++){
+  const [x,y]=pos(k);
+  svg+='<g transform="translate('+x+' '+y+')"><circle r="10" fill="#163b42"/><text text-anchor="middle" y="4.5" fill="white" style="font:bold 12px system-ui">'+k+'</text></g>';
+ }
+ el('shiftMap').innerHTML=svg;
+ const a=squared(i,j),b=squared(i+1,j+1);
+ el('shiftText').textContent='Azul · d²('+i+', '+j+') = '+a+'. Naranja · d²('+(i+1)+', '+(j+1)+') = '+b+'. '+(a===b?'La distancia se conserva.':'La comparación falla.');
+}
+left.onchange=()=>choose(+left.value,Math.max(+left.value+1,+right.value));
+right.onchange=()=>choose(+left.value,+right.value);
+el('nextT').onclick=()=>choose(...pairs[(pairs.findIndex(([a,b])=>a===+left.value&&b===+right.value)+1)%pairs.length]);
+choose(4,7);
+
+})();
+</script>
+</body></html>

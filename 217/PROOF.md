@@ -1,6 +1,8 @@
 # Pair deletions in planar crescent configurations
 
-**Frank Luis Villarreal Villon · 21 December 2026 · Partial result for review**
+**22 December 2026.** See [Lemma 1, the N = 8 example and the anchored estimate](CLIQUE.md), then the [stronger terminal proof](TERMINALS.md) giving $n\le20\sqrt R+3$ for $n\ge5$. The following text preserves the earlier argument.
+
+**Frank Luis Villarreal Villón · 21 December 2026 · Partial result for review**
 
 This AI-assisted research note concerns [Erdős problem 217](https://www.erdosproblems.com/217). Which positive integers $n$ admit $n$ planar points, no three collinear and no four concyclic, with exactly $n-1$ distances of multiplicities $1,\ldots,n-1$ in some order?
 
@@ -102,4 +104,4 @@ This completes the proof. The computation in this repository illustrates the del
 
 ## Scope and disclosure
 
-The obstruction is uniform over all orderings. It does not force an ordering with few deletions. That missing implication prevents a general nonexistence conclusion. OpenAI Codex developed and wrote this argument at the request of Frank Luis Villarreal Villon. Internal AI review does not establish priority or replace human review.
+The obstruction is uniform over all orderings. It does not force an ordering with few deletions. That missing implication prevents a general nonexistence conclusion. OpenAI Codex developed and wrote this argument at the request of Frank Luis Villarreal Villón. Internal AI review does not establish priority or replace human review.

@@ -1,6 +1,9 @@
 # The maximal order of representations by three positive cubes under weak Bombieri–Lang
 
-**frank villarreal** · Research submission · 21 December 2026  
+**22 December 2026.** [Rational proof of Lemma 4 and geometric dependencies](RESULTANT.md) · [Exact integer certificate](resultant.py). The resultants replace the entire local argument if desired. The global theorem remains conditional.
+
+**Frank Luis Villarreal Villón** · Research submission · 21 December 2026
+
 **Scope** · Erdős problem 322, cubic growth question. This is a conditional result for one exponent. The fixed-curve theorem and the lower bound are unconditional.  
 **Provenance** · OpenAI Codex (GPT-6) developed and wrote this argument and the computations. Separate instances of the same model performed adversarial checks. The submitter selected the research task. No independent human or formal verification of this note is claimed.
 
@@ -26,7 +29,7 @@ $$
 
 **Theorem 1.** There are exactly $6T(n)$ distinct ordered positive integral triples of level $n$ obtained from Mahler's rational parametrization and permutations, scaled by the positive cube root of $n$. Unconditionally, on any fixed proper closed subset of the projective plane of directions defined over $\mathbb Q$, the number of remaining triples is $O(n^{1/18})$, with the constant depending on that subset.
 
-The sharper exponent $1/18$ uses the [degree-five supplement](QUINTIC.md). Omitting it, the same proof gives $1/15$ in the error terms of both theorems, and still gives $1/18$ for noncubes.
+The sharper exponent $1/18$ uses either [the resultant proof](RESULTANT.md) or [the local supplement](QUINTIC.md). Omitting both, the same proof gives $1/15$ in the error terms of both theorems, and still gives $1/18$ for noncubes.
 
 **Theorem 2.** Assume weak Bombieri–Lang over $\mathbb Q$ in the form used in [DW, Lemma 4.1]. Uniformly in $n$,
 
@@ -188,7 +191,7 @@ Indeed write $9m=\delta t(m)^4$. In (1) the normalized error tends to zero and r
 
 The fixed-curve estimate, the classification and the family count do not rely on [DW]. Without (7) this proof lacks control outside every prescribed proper projective locus. The bounds are ineffective. The full order of growth across exponents, including the case $k=5$, is outside the result. Allowing zero bases in the cubic problem adds at most $O(\tau(n))$ representations, since for a pair of nonnegative cubes their positive base sum divides $n$ and determines their product and hence at most two ordered pairs.
 
-Run [verify.py](verify.py) and [quintic.py](quintic.py) with Python 3.10 or newer. The second script supplies the finite check for Lemma 4. The first script covers the argument up through degree four. It checks the identities and the coefficient elimination over the rationals and compares finite enumerations. It does not test the deep input (7) or certify an asymptotic by extrapolation.
+Run [verify.py](verify.py) and [quintic.py](quintic.py) or substitute [resultant.py](resultant.py) for the second script with Python 3.10 or newer. The second script supplies the finite check for Lemma 4. The first script covers the argument up through degree four. It checks the identities and the coefficient elimination over the rationals and compares finite enumerations. It does not test the deep input (7) or certify an asymptotic by extrapolation.
 
 ## References
 

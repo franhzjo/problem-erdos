@@ -1,6 +1,9 @@
 # Supplement to Erdős 322 · Excluding polynomial triples of degree five
 
-**frank villarreal** · 21 December 2026 · Companion to [PROOF.md](PROOF.md)  
+**Alternative as of 22 December 2026.** [A rational elimination with two determinants](RESULTANT.md) proves the same lemma independently of the local argument below.
+
+**Frank Luis Villarreal Villón** · 21 December 2026 · Companion to [PROOF.md](PROOF.md)
+
 Written and computationally checked by OpenAI Codex (GPT-6), including a separate adversarial pass. The argument in this supplement is independent of Bombieri–Lang.
 
 **Lemma 4.** Suppose $x,y,z\in\mathbb Q[t]$ have maximum degree five and their cubes sum to a nonzero constant. Then, after permutation, $x+y=0$ and $z$ is constant. In particular there is no such triple attaining three positive values at the same real parameter.

@@ -1,11 +1,12 @@
 # Erdős 322 · Tres cubos positivos
 
-**frank villarreal** · 21 de diciembre de 2026 · Resultado parcial propuesto para revisión
+**Frank Luis Villarreal Villón** · 21 de diciembre de 2026 · Resultado parcial propuesto para revisión
 
 ¿Cuántas ternas ordenadas de enteros positivos pueden dar la misma suma de cubos? El problema [#322](https://erdosproblemaday.com/problem/322) también pide el orden de crecimiento para otros grados. Esta nota estudia el máximo del caso cúbico.
 
 - [Aplicación interactiva en español](index.html). Descarga el HTML y ábrelo con tu navegador. Los cálculos funcionan sin conexión.
 - [Prueba matemática del resultado parcial en inglés](PROOF.md)
+- **22 de diciembre de 2026** · [Prueba racional alternativa y guía de geometría](RESULTANT.md) · [Verificador de determinantes](resultant.py)
 - [Lema de grado cinco](QUINTIC.md), [programa](quintic.py) y [comprobación](quintic-results.txt)
 - [Síntesis y demostración en español](Erdos322.pdf)
 - [Bitácora y antecedentes](RESEARCH.md)
@@ -39,9 +40,10 @@ Ejecutar desde la carpeta del proyecto con Python 3.10 o posterior, sin paquetes
 ```sh
 python verify.py
 python quintic.py
+python resultant.py
 ```
 
-El programa usa fracciones exactas para la eliminación algebraica y números enteros para los recuentos. Comprueba el polinomio de Mahler, dos conteos de sus parámetros, las ternas ordenadas y la búsqueda exhaustiva hasta dos millones. El segundo programa certifica los 2646 casos de la reducción módulo 7. Sin ese suplemento la prueba conserva la constante principal con un error de orden $X^{1/15}$. Los recuentos numéricos en intervalos acotados no establecen el comportamiento asintótico.
+El programa usa fracciones exactas para la eliminación algebraica y números enteros para los recuentos. Comprueba el polinomio de Mahler, dos conteos de sus parámetros, las ternas ordenadas y la búsqueda exhaustiva hasta dos millones. El segundo programa certifica los 2646 casos de la reducción módulo 7. El tercero prueba las dos identidades de determinantes mediante interpolación exacta y permite omitir el análisis local. Sin ninguna de las dos demostraciones de grado cinco, la prueba conserva la constante principal con un error de orden $X^{1/15}$. Los recuentos numéricos en intervalos acotados no establecen el comportamiento asintótico.
 
 La prueba independiente de las funciones de la aplicación requiere Node.js 18 o posterior. No hace falta instalar paquetes.
 
@@ -53,4 +55,9 @@ Compara la enumeración ordenada directa con el buscador y el cálculo de récor
 
 ## Autoría y alcance
 
-La investigación, redacción y programación fueron realizadas por OpenAI Codex (GPT-6) por encargo de frank villarreal. Instancias separadas del mismo modelo hicieron la revisión adversarial. Quedan pendientes la evaluación matemática externa y la comprobación de prioridad. Para la respuesta negativa ya conocida a la pregunta universal, véanse [Kuosa, pp. 1–2](https://hexagonmath.org/2612.02499v1) y la referencia 10 de ese trabajo.
+La investigación, redacción y programación fueron realizadas por OpenAI Codex (GPT-6) por encargo de Frank Luis Villarreal Villón. Instancias separadas del mismo modelo hicieron la revisión adversarial. Quedan pendientes la evaluación matemática externa y la comprobación de prioridad. Para la respuesta negativa ya conocida a la pregunta universal, véanse [Kuosa, pp. 1–2](https://hexagonmath.org/2612.02499v1) y la referencia 10 de ese trabajo.
+
+## Otras notas del proyecto
+
+- [203 · El tablero de los primos](https://franhzjo.github.io/problem-erdos/203/) · [Lema conjunto](203/JOINT-LIFT.md)
+- [217 · El orden de los puntos](https://franhzjo.github.io/problem-erdos/217/) · [Lema del grafo](217/CLIQUE.md) · [Nueva cota](217/TERMINALS.md)

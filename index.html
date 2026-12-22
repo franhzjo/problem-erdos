@@ -99,12 +99,18 @@ details{border-top:1px solid var(--line);padding:.95rem 0 .15rem;margin-top:1.1r
 <div id="recOut" class="checkresult" aria-live="polite"></div>
 <div id="chart"></div></article>
 <article class="panel"><h2>La comprobación módulo 7</h2>
-<p>Para eliminar el grado cinco, una parte de la prueba pregunta si alguno de 2 646 polinomios puede ser un cuadrado al reducir sus coeficientes módulo 7.</p>
+<p>Una de las dos pruebas del grado cinco pregunta si alguno de 2 646 polinomios puede ser un cuadrado al reducir sus coeficientes módulo 7.</p>
 <div class="controls"><button class="primary" id="runSeven">Comprobar los 2 646 casos</button></div>
 <div class="checkresult" id="sevenOut" aria-live="polite"></div>
 <details><summary>¿Qué se compara exactamente?</summary><p>Los restos posibles son 0, 1, …, 6. Cada polinomio de grado cinco con coeficiente principal 1 tiene otros cinco coeficientes. Se generan los 7⁵ = 16 807 cuadrados y se guardan sus coeficientes.</p>
 <p>Otro método reconstruye la única raíz posible de cada candidato desde el término de grado mayor. Los dos resultados deben coincidir. Evaluar solo en siete puntos no bastaría para comparar polinomios de grado diez.</p>
-<p>Se usan las formas A y B del suplemento con h = 1 y B no nulo módulo 7. Las otras ramas requieren el argumento local escrito.</p></details>
+<p>Se usan las formas A y B del suplemento con h = 1 y B no nulo módulo 7. Las demás ramas de esta primera prueba usan el argumento local escrito.</p></details>
+<details><summary>Nueva vía con dos determinantes</summary>
+<p>Al comparar coeficientes quedan dos polinomios auxiliares, A y D₈. Si tuvieran una raíz racional, tendría un denominador que divide a 16 o a 1. En ambos casos el denominador se puede invertir módulo 7. Por eso basta comprobar los siete residuos para excluir raíces de estos dos factores.</p>
+<label for="residue7">Elige el residuo de q &nbsp;</label><select id="residue7" style="color:#142e39;background:white;padding:7px;font:inherit"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+<p id="factor7" aria-live="polite"></p>
+<p>Este cálculo solo descarta raíces de A y D₈. El verificador completo también construye los determinantes, demuestra las identidades por interpolación y cubre los casos especiales.</p>
+<a href="https://github.com/franhzjo/problem-erdos/blob/main/RESULTANT.md">Leer la prueba y sus límites ↗</a></details>
 <button class="info" data-step="4">Ver el papel del grado cinco</button>
 </article></div>
 <div class="panel" style="margin-top:20px"><div class="flex" style="flex-wrap:wrap"><h2>Cinco niveles de la construcción</h2><button class="secondary" id="runFive">Recalcular la tabla</button></div>
@@ -115,7 +121,7 @@ details{border-top:1px solid var(--line);padding:.95rem 0 .15rem;margin-top:1.1r
 <div class="note" style="margin-top:20px"><svg class="icon"><use href="#bulb"/></svg><p><strong>Alcance.</strong> Una enumeración finita establece el resultado en el intervalo examinado. La fórmula para valores arbitrariamente grandes requiere la demostración y la hipótesis indicada.</p></div>
 </section>
 </main>
-<footer><span>frank villarreal &nbsp; · &nbsp; Problema 322 &nbsp; · &nbsp; Resultado parcial</span><button data-open="fuentes">Fuentes, autoría y archivos</button></footer>
+<footer><span>Frank Luis Villarreal Villón &nbsp; · &nbsp; Problema 322 &nbsp; · &nbsp; Resultado parcial</span><button data-open="fuentes">Fuentes, autoría y archivos</button></footer>
 <dialog id="fuentes" aria-labelledby="ftitle"><div class="flex"><h2 id="ftitle">Fuentes y archivos</h2><button aria-label="Cerrar" class="smallbtn" id="closeSources"><svg class="icon"><use href="#close"/></svg></button></div>
 <div class="controls"><a class="primary" href="https://github.com/franhzjo/problem-erdos" rel="noopener" target="_blank">Repositorio en GitHub</a><button class="secondary" id="downloadTable">Guardar tabla CSV</button></div>
 <p>El archivo HTML contiene los cálculos y las explicaciones. Las referencias externas requieren internet.</p>
@@ -125,7 +131,8 @@ details{border-top:1px solid var(--line);padding:.95rem 0 .15rem;margin-top:1.1r
 <li><a target="_blank" rel="noopener" href="https://www.renyi.hu/~p_erdos/1973-17.pdf">Erdős y Szemerédi (1973)</a>. Cota de orden n<sup>1/12</sup>, página 83, pregunta (4).</li>
 <li><a target="_blank" rel="noopener" href="https://hexagonmath.org/pdf/2612.01182v2">Davidson y Wooley</a>. Lema 4.1, página 9. Se explicita su dependencia de la hipótesis débil de Bombieri–Lang.</li>
 <li><a target="_blank" rel="noopener" href="https://hexagonmath.org/2612.02499v1">Kuosa (2026)</a>. Otros exponentes y antecedentes para k = 4.</li></ol>
-<h3>Autoría y límites</h3><p>OpenAI Codex (GPT-6) desarrolló el argumento, los programas y esta explicación por encargo de frank villarreal. Otras instancias del mismo modelo revisaron la prueba. Se envió como resultado parcial para evaluación. La originalidad y la validez del argumento siguen sujetas a revisión externa.</p></dialog>
+<p><a href="https://github.com/franhzjo/problem-erdos/blob/main/RESULTANT.md">Nueva prueba racional del grado cinco</a> · <a href="https://github.com/franhzjo/problem-erdos/blob/main/resultant.py">Verificador exacto</a></p>
+<h3>Otros problemas</h3><p><a href="https://franhzjo.github.io/problem-erdos/203/">203 · El tablero de los primos</a> · <a href="https://franhzjo.github.io/problem-erdos/217/">217 · El orden de los puntos</a></p><h3>Autoría y límites</h3><p>OpenAI Codex (GPT-6) desarrolló el argumento, los programas y esta explicación por encargo de Frank Luis Villarreal Villón. Otras instancias del mismo modelo revisaron la prueba. Se envió como resultado parcial para evaluación. La originalidad y la validez del argumento siguen sujetas a revisión externa.</p></dialog>
 <script id="arith">
 'use strict';
 // Todas las cantidades del explorador están por debajo de 2^53.
@@ -406,7 +413,7 @@ function leccion(k){
   <h3>Por qué importa descartar el grado cinco</h3>
   <p>Los grados de uno a cuatro solo dejan la familia positiva de Mahler. El suplemento excluye el grado cinco mediante dos formas normales y un análisis local en el primo 7. Una parte se comprueba con los 2 646 casos de la pestaña Verificar. Queda e ≥ 6.</p>
   <div class="eq">1/(3 · 6) = 1/18</div>
-  <p>Sin ese suplemento, la misma estrategia daría 1/15. El argumento completo de la clasificación y los cambios de escala se encuentra en PROOF.md y QUINTIC.md.</p>
+  <p>También se puede excluir el grado cinco con dos determinantes. Sin ambas pruebas, el exponente de error sería 1/15. <a href="https://github.com/franhzjo/problem-erdos/blob/main/RESULTANT.md">Ver la alternativa racional y la parte de geometría</a>.</p>
   <div class="note amber"><p><strong>La limitación.</strong> La constante depende de la curva elegida. Sumar sobre infinitas curvas distintas no da una cota uniforme para todas las direcciones.</p></div>`;
   if(k===5)content=`<h2>¿Podemos pasar a todas las ternas?</h2>
   <p>El paso decisivo separa las direcciones que caen en un conjunto algebraico fijo de las que quedan fuera. Activa la hipótesis para ver qué permite concluir el argumento.</p>
@@ -520,4 +527,18 @@ document.addEventListener('click',e=>{
   else if(d.open)$(d.open).showModal();
 });
 ver(729);filas();
-</script></body></html>
+</script><script id="review-interactive">
+(()=>{
+const el=id=>document.getElementById(id);
+
+const residues=el('residue7');
+function compute(){
+ const t=+residues.value;
+ const mod=coeffs=>coeffs.reduce((v,a)=>((v*t+a)%7+7)%7,0);
+ el('factor7').textContent='A('+t+') ≡ '+mod([16,-128,304,-312,144,-24,9])+' y D₈('+t+') ≡ '+mod([1,-20,22,247,505,682,535,190,25])+' (módulo 7). Ninguno se anula.';
+}
+residues.onchange=compute;compute();
+
+})();
+</script>
+</body></html>

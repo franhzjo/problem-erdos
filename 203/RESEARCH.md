@@ -1,6 +1,14 @@
 # Erdős 203 · Bitácora de investigación
 
-21 de diciembre de 2026 · Proyecto de frank villarreal, con OpenAI Codex.
+## Revisión del 22 de diciembre de 2026
+
+El [lema de elevación conjunta](JOINT-LIFT.md) se comprueba con 5, 7, 13, 19, 67 y 89. El programa lift_example.py usa directamente potencias y reproduce 90/2856. Los cálculos completos vuelven a cubrir 60 000 + 4318 órdenes y a dar 6550. La nota de [Nguyễn Tuấn Ngọc](https://github.com/tuanngocfun/open_solving/blob/3696c5e1078f78bc57ed55fb153dae42257d4e50/erdos-203/combined-screen/notes/MOD36_CARDINALITY1200.md) impone la misma definición de cubierta pura. Su mínimo anterior era 1200.
+
+La lectura adversarial detectó una ambigüedad. El máximo visible de 45 solo concierne a la máscara fijada. Variar los cuatro objetivos iniciales puede dar 54. La prueba tampoco multiplica dos probabilidades marginales cuando ambas ecuaciones necesitan más cifras en el mismo primo. La identidad del corte explica por qué sobran medias cargas en lugar de faltar términos.
+
+**Siguiente paso.** Acotar simultáneamente las probabilidades de grupos de órdenes sin límite superior. La divergencia de la suma uniforme impide deducir imposibilidad global del censo actual.
+
+21 de diciembre de 2026 · Proyecto de Frank Luis Villarreal Villón, con OpenAI Codex.
 
 ## Elección
 

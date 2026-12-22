@@ -1,5 +1,9 @@
 # Erdős 203 · El tablero de los primos
 
+**Revisión del 22 de diciembre de 2026 · Frank Luis Villarreal Villón**
+
+[Ejemplo de seis primos y prueba del reparto](JOINT-LIFT.md) · [Control de 90 aciertos entre 2856](lift_example.py). Los 6550 mejoran la cota de 1200 para la misma clase pura.
+
 **Resultado parcial para revisión.** Si una lista finita de divisores primos cubre todos los pares de exponentes, necesita al menos **6550 primos mayores que 3**. Al menos **4824** deben tener órdenes fuera del conjunto de 64 318 órdenes estudiados. El problema de existencia sigue abierto.
 
 - [Aplicación interactiva](https://franhzjo.github.io/problem-erdos/203/)
@@ -22,6 +26,7 @@ Use Python 3.11 or newer in this directory. No dependencies or network access ar
 python verify_pool.py
 python verify.py
 python test_checks.py
+python lift_example.py
 ~~~
 
 The pool check can be split into `python verify_pool.py small` and `python verify_pool.py extra`. Expect 9,299 small rows, including 5,713 through order 35,000, and 1,110 extra rows. The two gcd scans cover 60,000 and 4,318 orders. Compare the other outputs with [certificate.txt](certificate.txt) and [controls.txt](controls.txt).
@@ -47,4 +52,4 @@ The challenge with four primes is a teaching example. Direct enumeration checks 
 
 ## Attribution
 
-Project commissioned by **frank villarreal**. OpenAI Codex developed the argument, wrote the code and ran the tests. A separate instance of the same model reviewed the proof adversarially and independently recomputed the numerical bounds. The two full gcd checks were run by the main instance. Human peer review, formal verification and priority are not claimed.
+Project commissioned by **Frank Luis Villarreal Villón**. OpenAI Codex developed the argument, wrote the code and ran the tests. A separate instance of the same model reviewed the proof adversarially and independently recomputed the numerical bounds. The two full gcd checks were run by the main instance. Human peer review, formal verification and priority are not claimed.

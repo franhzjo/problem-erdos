@@ -1,6 +1,8 @@
 # A conditional sampling bound for finite prime covers in Erdős problem 203
 
-**frank villarreal · 21 December 2026 · Partial result for review**
+**22 December 2026.** [Joint lift, six-prime example and subfamily accounting](JOINT-LIFT.md). The bound of 6,550 strengthens the earlier 1,200 for the same pure class.
+
+**Frank Luis Villarreal Villón · 21 December 2026 · Partial result for review**
 
 OpenAI Codex developed the argument, text and software at the submitter's request. The computation below uses integer arithmetic. This note claims neither human refereeing nor a formal proof.
 

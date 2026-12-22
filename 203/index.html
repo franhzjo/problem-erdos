@@ -88,13 +88,19 @@ canvas{display:block;width:100%;aspect-ratio:1;cursor:crosshair;touch-action:man
 <article><h3>Elegir un residuo a la vez</h3><p>Agrupamos los demás primos por el mayor factor primo de su orden. Antes de cada elección miramos qué condiciones siguen activas. Damos más probabilidad a los huecos con un límite preciso para que ningún paso distorsione demasiado el siguiente.</p></article>
 <article><h3>Contar las coincidencias</h3><p>Dos restricciones pueden activarse juntas. Un determinante acota esa coincidencia. El programa calcula 362 809 pares y asigna la mitad del coste de cada par a cada primo. Así se puede estudiar cualquier selección de la lista.</p></article>
 <article><h3>Acotar lo que falta</h3><p>Con los 10 409 primos del censo la cobertura ponderada es como máximo 0,814496020654 en el peor caso. Cada primo exterior aporta a lo sumo 1/26 000. Se requieren al menos 4824 exteriores. El reparto de costes eleva el mínimo total a 6550.</p></article>
+<article id="joint"><h3>Prueba a mano con 67 y 89</h3>
+<p>Fijemos en 1 los objetivos de 5, 7, 13 y 19. Quedan 714 casillas de las 1296. Elige qué residuos deben cumplir los exponentes para que puedan intervenir también 67 y 89.</p>
+<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><label>k + 3ℓ módulo 6 &nbsp;<select id="lift6" style="font:inherit;padding:6px;color:#142f3a;background:white"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>ℓ módulo 8 &nbsp;<select id="lift8" style="font:inherit;padding:6px;color:#142f3a;background:white"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label></div>
+<div id="liftDots" style="display:grid;grid-template-columns:repeat(36,1fr);max-width:360px;aspect-ratio:1;gap:1px;margin:15px 0" aria-hidden="true"></div>
+<p id="liftTotal" aria-live="polite"></p><p>El color verde marca las coincidencias visibles. En el tablero de 36 por 36, de ℓ solo vemos su resto módulo 4 al comprobar el módulo 8. Al ampliar a 72 por 72, pasan dos de las cuatro copias de cada casilla verde.</p>
+<a href="https://github.com/franhzjo/problem-erdos/blob/main/203/JOINT-LIFT.md">Comprobar las cuentas y las medias cargas ↗</a></article>
 <div class="pale"><b>¿Está resuelto el problema 203?</b> Sigue abierto. Aún podría funcionar una lista mayor. También podría existir un número m que necesite divisores distintos sin límite.</div>
 <div class="actions" style="margin-top:20px"><button id="back">← Volver a jugar</button><a id="paper" href="PROOF.md">Leer la prueba completa ↗</a></div>
 </div>
 </div>
 </section>
 </main>
-<footer><span>frank villarreal · Con OpenAI Codex</span><span><a href="https://erdosproblemaday.com/problem/203">Problema 203</a> &nbsp; · &nbsp; <a id="repo" href="README.md">Código y pruebas</a></span></footer>
+<footer><span>Frank Luis Villarreal Villón · Con OpenAI Codex</span><span><a href="https://erdosproblemaday.com/problem/203">Problema 203</a> &nbsp; · &nbsp; <a id="repo" href="README.md">Código y pruebas</a></span></footer>
 <script id="arith">
 const primes=[5,7,13,19],colors=['#80edc5','#ffc076','#bbadff','#72d8ff'];
 const cases=[
@@ -185,6 +191,26 @@ if(location.hostname==='franhzjo.github.io'){
  $('repo').href=url;$('paper').href=url.replace('/tree/','/blob/')+'/PROOF.md';
 }
 $('orbit').value='6';$('orbit').onchange=showCase;showCase();render();
+</script>
+<script id="review-interactive">
+(()=>{
+const el=id=>document.getElementById(id);
+
+function lift(){
+ const a=+el('lift6').value,b=+el('lift8').value;
+ let visible=0,grid='';
+ for(let l=0;l<36;l++)for(let k=0;k<36;k++){
+  const ok=(k+3*l)%4&&(4*k+5*l)%6&&(k+4*l)%12&&(k+13*l)%18;
+  const match=ok&&(k+3*l)%6===a&&l%4===b%4;
+  if(match)visible++;
+  grid+='<i style="background:'+(match?'#008663':ok?'#b8c9d4':'#eef0f1')+';border-radius:1px"></i>';
+ }
+ el('liftDots').innerHTML=grid;
+ el('liftTotal').textContent=visible+' de 714 casillas visibles. Al ampliar el tablero pasan '+(2*visible)+' de 2856. Probabilidad conjunta de activación del '+(visible/1428*100).toFixed(3).replace('.',',')+' %.';
+}
+el('lift6').onchange=el('lift8').onchange=lift;lift();
+
+})();
 </script>
 </body>
 </html>
